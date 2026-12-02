@@ -38,8 +38,6 @@
       display: flex;
       flex-direction: column;
     }
-
-    /* HEADER ELEGAN */
     .top-banner {
       background: linear-gradient(125deg, #0b162c 0%, #152b52 58%, #19435c 100%);
       color: #fff;
@@ -97,8 +95,6 @@
       border-bottom: 1px dashed rgba(153, 246, 228, 0.55);
     }
     .creator-pill a:hover { color: #ffffff; border-bottom-style: solid; }
-
-    /* TATA LETAK UTAMA */
     .workspace {
       max-width: 1400px;
       width: 100%;
@@ -113,7 +109,6 @@
     @media (max-width: 1020px) {
       .workspace { grid-template-columns: 1fr; }
     }
-
     .card {
       background: var(--surface);
       border: 1px solid var(--line);
@@ -147,7 +142,6 @@
       border-radius: 999px;
     }
     .card-body { padding: 20px; }
-
     .field { margin-bottom: 13px; }
     .field label {
       display: block;
@@ -174,7 +168,6 @@
     }
     .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
     .row-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
-
     .switch-box {
       display: flex;
       align-items: center;
@@ -193,7 +186,6 @@
       accent-color: var(--navy);
       cursor: pointer;
     }
-
     .btn {
       display: inline-flex;
       align-items: center;
@@ -242,7 +234,6 @@
       font-size: 0.8rem;
     }
     .btn-reset:hover { color: #b91c1c; border-color: #fca5a5; background: #fef2f2; }
-
     .api-box {
       background: #f4fbf9;
       border: 1px solid #bfe8e0;
@@ -256,7 +247,6 @@
       color: var(--teal);
       cursor: pointer;
     }
-
     .status-note {
       margin-top: 10px;
       font-size: 0.79rem;
@@ -264,8 +254,6 @@
       color: var(--teal);
       min-height: 20px;
     }
-
-    /* NAVIGASI TAB */
     .tab-bar {
       display: flex;
       background: var(--surface-alt);
@@ -294,8 +282,6 @@
     }
     .tab-pane { display: none; padding: 22px; }
     .tab-pane.active { display: block; }
-
-    /* KOP & KARTU SOAL */
     .kop-box {
       text-align: center;
       border-bottom: 2px solid var(--navy);
@@ -320,7 +306,6 @@
     }
     .kop-judul { font-size: 0.96rem; font-weight: 800; letter-spacing: 0.03em; color: var(--ink); }
     .kop-meta { font-size: 0.8rem; color: var(--muted); margin-top: 4px; }
-
     .item-card {
       border: 1px solid var(--line);
       border-radius: var(--radius-md);
@@ -341,7 +326,6 @@
     }
     .pill.solo { background: #e6f7f5; color: #0f766e; }
     .pill.lit { background: #fef7e0; color: #7c5206; }
-
     .stimulus {
       background: #f8fafc;
       border-left: 3.5px solid var(--gold);
@@ -354,7 +338,6 @@
     .q-text { font-size: 0.92rem; color: var(--ink); white-space: pre-line; }
     .opt-list { margin-top: 8px; }
     .opt-list div { font-size: 0.88rem; padding: 2px 0 2px 12px; color: #2b384e; }
-
     table.grid-tbl {
       width: 100%;
       border-collapse: collapse;
@@ -369,7 +352,6 @@
     }
     table.grid-tbl th { background: var(--navy); color: #fff; font-weight: 700; }
     table.grid-tbl tr:nth-child(even) { background: #f8fafc; }
-
     .audit-card {
       background: #fffdf5;
       border: 1px solid #ebd288;
@@ -378,8 +360,6 @@
       margin-top: 12px;
       font-size: 0.87rem;
     }
-
-    /* FOOTER ELEGAN DENGAN IDENTITAS PEMBUAT & KONTAK */
     footer.app-footer {
       background: #0d1a33;
       color: #cbd5e1;
@@ -420,13 +400,12 @@
           <div>Dikembangkan oleh: <strong>Andri Maulana A.</strong> — Pengawas SMP Disdikbud Kab. Kuningan</div>
           <div>Portal Kontak &amp; Informasi: <a href="https://mkps.pusdipen.id" target="_blank" rel="noopener noreferrer">mkps.pusdipen.id</a></div>
         </div>
-        <button class="btn btn-gold" onclick="exportToWord()">Unduh Word (.doc)</button>
+        <button type="button" class="btn btn-gold" onclick="exportToWord()">Unduh Word (.doc)</button>
       </div>
     </div>
   </header>
 
   <main class="workspace">
-    <!-- PANEL KIRI -->
     <aside class="card">
       <div class="card-head">
         <h2>Konfigurasi Naskah Soal</h2>
@@ -485,7 +464,7 @@
 
         <div class="field">
           <label for="localContext">Konteks Lokal Daerah</label>
-          <input type="text" id="localContext" value="Kabupaten Kuningan, lereng Gunung Ciremai, UMKM lokal, dan jalur distribusi Cirebon–Kuningan" oninput="saveDraft()" />
+          <input type="text" id="localContext" value="Kabupaten Kuningan, lereng Gunung Ciremai, UMKM lokal, dan jalur distribusi Cirebon-Kuningan" oninput="saveDraft()" />
         </div>
 
         <label style="display:block; font-size:0.78rem; font-weight:700; color:#2c3a52; margin-bottom:5px;">Komposisi Jumlah Butir</label>
@@ -523,20 +502,19 @@
           <input type="checkbox" id="optNumerasi" checked onchange="saveDraft()" />
         </div>
 
-        <button class="btn btn-navy" onclick="generateOffline()">Susun Naskah (Mode Cepat Offline)</button>
-        <button class="btn btn-teal" onclick="generateWithGemini()">Susun Naskah Dinamis (AI Gemini API)</button>
-        <button class="btn btn-reset" onclick="resetDraft()">Reset Draf Lokal ke Bawaan</button>
+        <button type="button" class="btn btn-navy" onclick="generateOffline()">Susun Naskah (Mode Cepat Offline)</button>
+        <button type="button" class="btn btn-teal" onclick="generateWithGemini()">Susun Naskah Dinamis (AI Gemini API)</button>
+        <button type="button" class="btn btn-reset" onclick="resetDraft()">Reset Draf Lokal ke Bawaan</button>
         <div id="statusMsg" class="status-note"></div>
       </div>
     </aside>
 
-    <!-- PANEL KANAN -->
     <section class="card">
       <div class="tab-bar">
-        <button class="tab-item active" onclick="switchTab('tab-naskah', this)">1. Naskah Soal Siap Cetak</button>
-        <button class="tab-item" onclick="switchTab('tab-kisi', this)">2. Kisi-Kisi Bloom &amp; SOLO</button>
-        <button class="tab-item" onclick="switchTab('tab-rubrik', this)">3. Kunci &amp; Rubrik Penskoran</button>
-        <button class="tab-item" onclick="switchTab('tab-audit', this)">4. Audit Soal Lama Guru</button>
+        <button type="button" class="tab-item active" onclick="switchTab('tab-naskah', this)">1. Naskah Soal Siap Cetak</button>
+        <button type="button" class="tab-item" onclick="switchTab('tab-kisi', this)">2. Kisi-Kisi Bloom &amp; SOLO</button>
+        <button type="button" class="tab-item" onclick="switchTab('tab-rubrik', this)">3. Kunci &amp; Rubrik Penskoran</button>
+        <button type="button" class="tab-item" onclick="switchTab('tab-audit', this)">4. Audit Soal Lama Guru</button>
       </div>
 
       <div id="tab-naskah" class="tab-pane active">
@@ -565,7 +543,7 @@
           Tempelkan draf butir soal lama untuk meninjau potensi pelanggaran kaidah penulisan soal, dominasi hafalan C1, atau peluang penguatan numerasi.
         </p>
         <textarea id="oldQuestionInput" rows="5" placeholder="Tempelkan teks butir soal lama yang ingin diaudit di sini..." oninput="saveDraft()"></textarea>
-        <button class="btn btn-navy" style="margin-top:10px; width:auto;" onclick="runAudit()">Jalankan Audit Kualitas Soal</button>
+        <button type="button" class="btn btn-navy" style="margin-top:10px; width:auto;" onclick="runAudit()">Jalankan Audit Kualitas Soal</button>
         <div id="auditResult"></div>
       </div>
     </section>
@@ -587,41 +565,39 @@
     let currentBank = [];
 
     function switchTab(tabId, btn) {
-      document.querySelectorAll('.tab-pane').forEach(el => el.classList.remove('active'));
-      document.querySelectorAll('.tab-item').forEach(el => el.classList.remove('active'));
-      document.getElementById(tabId).classList.add('active');
-      btn.classList.add('active');
+      document.querySelectorAll(".tab-pane").forEach(function (el) { el.classList.remove("active"); });
+      document.querySelectorAll(".tab-item").forEach(function (el) { el.classList.remove("active"); });
+      document.getElementById(tabId).classList.add("active");
+      btn.classList.add("active");
     }
 
     function saveDraft(customNote) {
       try {
         const payload = {
-          schoolName: document.getElementById('schoolName').value,
-          schoolAddr: document.getElementById('schoolAddr').value,
-          subject: document.getElementById('subject').value,
-          gradeLevel: document.getElementById('gradeLevel').value,
-          topic: document.getElementById('topic').value,
-          localContext: document.getElementById('localContext').value,
-          cntPG: document.getElementById('cntPG').value,
-          cntPGK: document.getElementById('cntPGK').value,
-          cntBS: document.getElementById('cntBS').value,
-          cntIsian: document.getElementById('cntIsian').value,
-          cntUraian: document.getElementById('cntUraian').value,
-          optLiterasi: document.getElementById('optLiterasi').checked,
-          optNumerasi: document.getElementById('optNumerasi').checked,
-          oldQuestionInput: document.getElementById('oldQuestionInput').value,
+          schoolName: document.getElementById("schoolName").value,
+          schoolAddr: document.getElementById("schoolAddr").value,
+          subject: document.getElementById("subject").value,
+          gradeLevel: document.getElementById("gradeLevel").value,
+          topic: document.getElementById("topic").value,
+          localContext: document.getElementById("localContext").value,
+          cntPG: document.getElementById("cntPG").value,
+          cntPGK: document.getElementById("cntPGK").value,
+          cntBS: document.getElementById("cntBS").value,
+          cntIsian: document.getElementById("cntIsian").value,
+          cntUraian: document.getElementById("cntUraian").value,
+          optLiterasi: document.getElementById("optLiterasi").checked,
+          optNumerasi: document.getElementById("optNumerasi").checked,
+          oldQuestionInput: document.getElementById("oldQuestionInput").value,
           bank: currentBank,
-          savedAt: new Date().toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' })
+          savedAt: new Date().toLocaleTimeString("id-ID", { hour: "2-digit", minute: "2-digit" })
         };
         localStorage.setItem(DRAFT_STORAGE_KEY, JSON.stringify(payload));
-        const badge = document.getElementById('draftBadge');
-        if (badge) badge.textContent = `Tersimpan ${payload.savedAt}`;
+        const badge = document.getElementById("draftBadge");
+        if (badge) badge.textContent = "Tersimpan " + payload.savedAt;
         if (customNote) {
-          document.getElementById('statusMsg').textContent = customNote;
+          document.getElementById("statusMsg").textContent = customNote;
         }
-      } catch (e) {
-        // Abaikan jika penyimpanan lokal dibatasi oleh mode penjelajahan browser
-      }
+      } catch (e) {}
     }
 
     function loadDraft() {
@@ -629,31 +605,31 @@
         const raw = localStorage.getItem(DRAFT_STORAGE_KEY);
         if (!raw) return false;
         const d = JSON.parse(raw);
-        if (d.schoolName !== undefined) document.getElementById('schoolName').value = d.schoolName;
-        if (d.schoolAddr !== undefined) document.getElementById('schoolAddr').value = d.schoolAddr;
-        if (d.subject !== undefined) document.getElementById('subject').value = d.subject;
-        if (d.gradeLevel !== undefined) document.getElementById('gradeLevel').value = d.gradeLevel;
-        if (d.topic !== undefined) document.getElementById('topic').value = d.topic;
-        if (d.localContext !== undefined) document.getElementById('localContext').value = d.localContext;
-        if (d.cntPG !== undefined) document.getElementById('cntPG').value = d.cntPG;
-        if (d.cntPGK !== undefined) document.getElementById('cntPGK').value = d.cntPGK;
-        if (d.cntBS !== undefined) document.getElementById('cntBS').value = d.cntBS;
-        if (d.cntIsian !== undefined) document.getElementById('cntIsian').value = d.cntIsian;
-        if (d.cntUraian !== undefined) document.getElementById('cntUraian').value = d.cntUraian;
-        if (d.optLiterasi !== undefined) document.getElementById('optLiterasi').checked = Boolean(d.optLiterasi);
-        if (d.optNumerasi !== undefined) document.getElementById('optNumerasi').checked = Boolean(d.optNumerasi);
-        if (d.oldQuestionInput !== undefined) document.getElementById('oldQuestionInput').value = d.oldQuestionInput;
+        if (d.schoolName !== undefined) document.getElementById("schoolName").value = d.schoolName;
+        if (d.schoolAddr !== undefined) document.getElementById("schoolAddr").value = d.schoolAddr;
+        if (d.subject !== undefined) document.getElementById("subject").value = d.subject;
+        if (d.gradeLevel !== undefined) document.getElementById("gradeLevel").value = d.gradeLevel;
+        if (d.topic !== undefined) document.getElementById("topic").value = d.topic;
+        if (d.localContext !== undefined) document.getElementById("localContext").value = d.localContext;
+        if (d.cntPG !== undefined) document.getElementById("cntPG").value = d.cntPG;
+        if (d.cntPGK !== undefined) document.getElementById("cntPGK").value = d.cntPGK;
+        if (d.cntBS !== undefined) document.getElementById("cntBS").value = d.cntBS;
+        if (d.cntIsian !== undefined) document.getElementById("cntIsian").value = d.cntIsian;
+        if (d.cntUraian !== undefined) document.getElementById("cntUraian").value = d.cntUraian;
+        if (d.optLiterasi !== undefined) document.getElementById("optLiterasi").checked = Boolean(d.optLiterasi);
+        if (d.optNumerasi !== undefined) document.getElementById("optNumerasi").checked = Boolean(d.optNumerasi);
+        if (d.oldQuestionInput !== undefined) document.getElementById("oldQuestionInput").value = d.oldQuestionInput;
 
         if (Array.isArray(d.bank) && d.bank.length > 0) {
           currentBank = d.bank;
           renderAll(
-            document.getElementById('subject').value,
-            document.getElementById('gradeLevel').value,
-            document.getElementById('topic').value
+            document.getElementById("subject").value,
+            document.getElementById("gradeLevel").value,
+            document.getElementById("topic").value
           );
-          const badge = document.getElementById('draftBadge');
-          if (badge && d.savedAt) badge.textContent = `Draf ${d.savedAt}`;
-          document.getElementById('statusMsg').textContent = "Draf lokal otomatis dipulihkan dari browser Anda.";
+          const badge = document.getElementById("draftBadge");
+          if (badge && d.savedAt) badge.textContent = "Draf " + d.savedAt;
+          document.getElementById("statusMsg").textContent = "Draf lokal otomatis dipulihkan dari browser Anda.";
           return true;
         }
       } catch (e) {
@@ -666,39 +642,39 @@
       try {
         localStorage.removeItem(DRAFT_STORAGE_KEY);
       } catch (e) {}
-      document.getElementById('schoolName').value = "SMP NEGERI 1 LEBAKWANGI";
-      document.getElementById('schoolAddr').value = "Dinas Pendidikan dan Kebudayaan Kabupaten Kuningan";
-      document.getElementById('subject').value = "Ilmu Pengetahuan Sosial (IPS)";
-      document.getElementById('gradeLevel').value = "VII / Fase D";
-      document.getElementById('topic').value = "Interaksi Antarruang, Aktivitas Ekonomi, dan Mitigasi Bencana";
-      document.getElementById('localContext').value = "Kabupaten Kuningan, lereng Gunung Ciremai, UMKM lokal, dan jalur distribusi Cirebon–Kuningan";
-      document.getElementById('cntPG').value = 3;
-      document.getElementById('cntPGK').value = 2;
-      document.getElementById('cntBS').value = 1;
-      document.getElementById('cntIsian').value = 2;
-      document.getElementById('cntUraian').value = 2;
-      document.getElementById('optLiterasi').checked = true;
-      document.getElementById('optNumerasi').checked = true;
-      document.getElementById('oldQuestionInput').value = "";
-      document.getElementById('auditResult').innerHTML = "";
+      document.getElementById("schoolName").value = "SMP NEGERI 1 LEBAKWANGI";
+      document.getElementById("schoolAddr").value = "Dinas Pendidikan dan Kebudayaan Kabupaten Kuningan";
+      document.getElementById("subject").value = "Ilmu Pengetahuan Sosial (IPS)";
+      document.getElementById("gradeLevel").value = "VII / Fase D";
+      document.getElementById("topic").value = "Interaksi Antarruang, Aktivitas Ekonomi, dan Mitigasi Bencana";
+      document.getElementById("localContext").value = "Kabupaten Kuningan, lereng Gunung Ciremai, UMKM lokal, dan jalur distribusi Cirebon-Kuningan";
+      document.getElementById("cntPG").value = 3;
+      document.getElementById("cntPGK").value = 2;
+      document.getElementById("cntBS").value = 1;
+      document.getElementById("cntIsian").value = 2;
+      document.getElementById("cntUraian").value = 2;
+      document.getElementById("optLiterasi").checked = true;
+      document.getElementById("optNumerasi").checked = true;
+      document.getElementById("oldQuestionInput").value = "";
+      document.getElementById("auditResult").innerHTML = "";
       buildTemplateQuestions();
-      const badge = document.getElementById('draftBadge');
+      const badge = document.getElementById("draftBadge");
       if (badge) badge.textContent = "Draf Lokal Aktif";
-      document.getElementById('statusMsg').textContent = "Draf lokal dibersihkan dan dikembalikan ke pengaturan awal.";
+      document.getElementById("statusMsg").textContent = "Draf lokal dibersihkan dan dikembalikan ke pengaturan awal.";
     }
 
     function buildTemplateQuestions() {
-      const subj = document.getElementById('subject').value;
-      const grade = document.getElementById('gradeLevel').value;
-      const topic = document.getElementById('topic').value;
-      const local = document.getElementById('localContext').value;
-      const cntPG = parseInt(document.getElementById('cntPG').value) || 0;
-      const cntPGK = parseInt(document.getElementById('cntPGK').value) || 0;
-      const cntBS = parseInt(document.getElementById('cntBS').value) || 0;
-      const cntIsian = parseInt(document.getElementById('cntIsian').value) || 0;
-      const cntUraian = parseInt(document.getElementById('cntUraian').value) || 0;
-      const useLit = document.getElementById('optLiterasi').checked;
-      const useNum = document.getElementById('optNumerasi').checked;
+      const subj = document.getElementById("subject").value;
+      const grade = document.getElementById("gradeLevel").value;
+      const topic = document.getElementById("topic").value;
+      const local = document.getElementById("localContext").value;
+      const cntPG = parseInt(document.getElementById("cntPG").value, 10) || 0;
+      const cntPGK = parseInt(document.getElementById("cntPGK").value, 10) || 0;
+      const cntBS = parseInt(document.getElementById("cntBS").value, 10) || 0;
+      const cntIsian = parseInt(document.getElementById("cntIsian").value, 10) || 0;
+      const cntUraian = parseInt(document.getElementById("cntUraian").value, 10) || 0;
+      const useLit = document.getElementById("optLiterasi").checked;
+      const useNum = document.getElementById("optNumerasi").checked;
 
       const items = [];
       let no = 1;
@@ -711,8 +687,8 @@
             bloom: "C4 (Menganalisis)",
             solo: "Relational",
             litnum: "Numerasi & Literasi Finansial",
-            indikator: `Menganalisis efisiensi biaya distribusi pada konteks ${local}`,
-            stimulus: `Pelaku UMKM di ${local} memproduksi komoditas unggulan dengan biaya pokok Rp80.000/unit. Pengiriman langsung via ekspedisi memerlukan ongkos kirim Rp20.000/unit, sedangkan melalui agen distributor harga akhir kepada konsumen menjadi Rp115.000/unit karena mencakup margin agen dan pengiriman massal.`,
+            indikator: "Menganalisis efisiensi biaya distribusi pada konteks " + local,
+            stimulus: "Pelaku UMKM di " + local + " memproduksi komoditas unggulan dengan biaya pokok Rp80.000/unit. Pengiriman langsung via ekspedisi memerlukan ongkos kirim Rp20.000/unit, sedangkan melalui agen distributor harga akhir kepada konsumen menjadi Rp115.000/unit karena mencakup margin agen dan pengiriman massal.",
             pertanyaan: "Berdasarkan data biaya tersebut, simpulan yang paling logis mengenai peran lembaga distribusi adalah ....",
             opsi: [
               "A. Memperluas jangkauan pemasaran produk meski menambah komponen biaya hingga ke konsumen",
@@ -723,7 +699,7 @@
             kunci: "A",
             pembahasan: "Pengiriman langsung berbiaya Rp100.000/unit sedangkan via agen Rp115.000/unit (selisih Rp15.000), namun saluran distribusi memperluas jangkauan pasar.",
             skor: 2,
-            kaidah: "Memenuhi kaidah materi, konstruksi (opsi homogen A–D), dan bahasa baku."
+            kaidah: "Memenuhi kaidah materi, konstruksi (opsi homogen A-D), dan bahasa baku."
           });
         } else {
           items.push({
@@ -732,9 +708,9 @@
             bloom: "C3 (Mengaplikasikan)",
             solo: "Relational",
             litnum: useLit ? "Literasi Informasi" : "Konseptual",
-            indikator: `Menerapkan konsep ${topic} pada fenomena di ${local}`,
-            stimulus: useLit ? `Pengamatan kondisi wilayah pada ${local} menunjukkan adanya perbedaan potensi sumber daya antarwilayah serta kerentanan lingkungan saat curah hujan ekstrem meningkat.` : "",
-            pertanyaan: `Langkah strategis berbasis konsep ${topic} yang paling tepat untuk menjawab tantangan pada konteks tersebut adalah ....`,
+            indikator: "Menerapkan konsep " + topic + " pada fenomena di " + local,
+            stimulus: useLit ? "Pengamatan kondisi wilayah pada " + local + " menunjukkan adanya perbedaan potensi sumber daya antarwilayah serta kerentanan lingkungan saat curah hujan ekstrem meningkat." : "",
+            pertanyaan: "Langkah strategis berbasis konsep " + topic + " yang paling tepat untuk menjawab tantangan pada konteks tersebut adalah ....",
             opsi: [
               "A. Mengoptimalkan kerja sama saling melengkapi antarwilayah disertai mitigasi lingkungan terencana",
               "B. Menghentikan seluruh pertukaran barang antarwilayah agar sumber daya tidak berkurang",
@@ -754,11 +730,11 @@
           no: no++,
           bentuk: "Pilihan Ganda Kompleks",
           bloom: "C4 (Menganalisis)",
-          solo: "Multistructural – Relational",
+          solo: "Multistructural - Relational",
           litnum: "Literasi Kritis",
-          indikator: `Mengevaluasi dua dampak/solusi utama terkait ${topic}`,
-          stimulus: `Laporan pemantauan lingkungan dan sosial di ${local} mencatat perubahan pola cuaca musiman serta meningkatnya kebutuhan distribusi komoditas antardaerah.`,
-          pertanyaan: "Pilihlah DUA pernyataan yang paling tepat sebagai bentuk adaptasi dan penguatan sistem sosial-ekonomi masyarakat! (Beri tanda centang √ pada dua pilihan benar)",
+          indikator: "Mengevaluasi dua dampak/solusi utama terkait " + topic,
+          stimulus: "Laporan pemantauan lingkungan dan sosial di " + local + " mencatat perubahan pola cuaca musiman serta meningkatnya kebutuhan distribusi komoditas antardaerah.",
+          pertanyaan: "Pilihlah DUA pernyataan yang paling tepat sebagai bentuk adaptasi dan penguatan sistem sosial-ekonomi masyarakat! (Beri tanda centang pada dua pilihan benar)",
           opsi: [
             "[  ] A. Membangun sarana penampungan air serta menyesuaikan pola kerja dengan prakiraan cuaca",
             "[  ] B. Membuka seluruh kawasan lindung di hulu agar aliran air langsung menuju permukiman",
@@ -779,9 +755,9 @@
           bloom: "C4 (Mengevaluasi)",
           solo: "Relational",
           litnum: "Evaluasi Miskonsepsi",
-          indikator: `Menguji ketepatan konsep ${topic} melalui evaluasi pernyataan`,
+          indikator: "Menguji ketepatan konsep " + topic + " melalui evaluasi pernyataan",
           stimulus: "Bacalah setiap pernyataan berikut dengan cermat, lalu tentukan nilai kebenarannya (Benar atau Salah) berdasarkan konsep keilmuan!",
-          pertanyaan: "1) Pembuatan terasering pada lahan miring merupakan mitigasi struktural untuk memperlambat aliran permukaan air. 2) Perubahan cuaca harian yang berlangsung singkat memiliki arti yang sama persis dengan perubahan iklim jangka panjang. 3) Alih fungsi daerah resapan air menjadi kawasan kedap air meningkatkan risiko genangan saat curah hujan tinggi.",
+          pertanyaan: "1) Pembuatan terasering pada lahan miring merupakan mitigasi struktural untuk memperlambat aliran permukaan air.\n2) Perubahan cuaca harian yang berlangsung singkat memiliki arti yang sama persis dengan perubahan iklim jangka panjang.\n3) Alih fungsi daerah resapan air menjadi kawasan kedap air meningkatkan risiko genangan saat curah hujan tinggi.",
           opsi: [
             "Pernyataan 1: [  ] Benar   [  ] Salah",
             "Pernyataan 2: [  ] Benar   [  ] Salah",
@@ -818,9 +794,9 @@
             bloom: "C2 (Memahami)",
             solo: "Unistructural",
             litnum: "Konsep Dasar",
-            indikator: `Mengidentifikasi istilah kunci pada materi ${topic}`,
+            indikator: "Mengidentifikasi istilah kunci pada materi " + topic,
             stimulus: "",
-            pertanyaan: `Kegiatan ekonomi yang bertujuan menghasilkan barang atau menambah nilai guna suatu barang dan jasa untuk memenuhi kebutuhan manusia disebut kegiatan ............................`,
+            pertanyaan: "Kegiatan ekonomi yang bertujuan menghasilkan barang atau menambah nilai guna suatu barang dan jasa untuk memenuhi kebutuhan manusia disebut kegiatan ............................",
             opsi: [],
             kunci: "Produksi",
             pembahasan: "Produksi adalah kegiatan menciptakan atau menambah nilai guna barang/jasa.",
@@ -837,18 +813,18 @@
           bloom: "C4 (Menganalisis)",
           solo: "Extended Abstract",
           litnum: useNum ? "Numerasi & Penalaran Kritis" : "Literasi & Penalaran Kritis",
-          indikator: `Menganalisis hubungan sebab-akibat dan merumuskan solusi pada ${topic}`,
-          stimulus: `Konteks Studi Kasus (${local}): Terjadi peningkatan kebutuhan pangan dan kerentanan cuaca ekstrem yang memengaruhi kelancaran distribusi barang antarwilayah.`,
+          indikator: "Menganalisis hubungan sebab-akibat dan merumuskan solusi pada " + topic,
+          stimulus: "Konteks Studi Kasus (" + local + "): Terjadi peningkatan kebutuhan pangan dan kerentanan cuaca ekstrem yang memengaruhi kelancaran distribusi barang antarwilayah.",
           pertanyaan: i === 0 && useNum
             ? "Bandingkan dua skema pengiriman 100 paket barang: Skema A (ongkos satuan Rp5.000/paket) dan Skema B (ongkos grosir Rp150.000 untuk seluruh 100 paket ditambah biaya admin Rp2.000/paket). Hitunglah selisih biaya per paket dan tentukan skema yang lebih efisien!"
-            : `Jelaskan hubungan sebab-akibat antara kondisi geografis/ruang pada ${local} dengan aktivitas ekonomi masyarakat, serta berikan 2 solusi konkret untuk menjaga keberlanjutannya!`,
+            : "Jelaskan hubungan sebab-akibat antara kondisi geografis/ruang pada " + local + " dengan aktivitas ekonomi masyarakat, serta berikan 2 solusi konkret untuk menjaga keberlanjutannya!",
           opsi: [],
           kunci: i === 0 && useNum
             ? "Skema A = Rp5.000/paket; Skema B = (Rp150.000/100) + Rp2.000 = Rp3.500/paket. Skema B lebih efisien dengan selisih hemat Rp1.500/paket (Rp150.000 total)."
-            : "Skor 4: Menjelaskan keterkaitan ruang–ekonomi secara logis (2 poin) + 2 solusi aplikatif dan kontekstual (2 poin).",
-          pembahasan: "Rubrik terukur skala 0–4 berdasarkan ketepatan analisis, perhitungan, dan relevansi solusi.",
+            : "Skor 4: Menjelaskan keterkaitan ruang-ekonomi secara logis (2 poin) + 2 solusi aplikatif dan kontekstual (2 poin).",
+          pembahasan: "Rubrik terukur skala 0-4 berdasarkan ketepatan analisis, perhitungan, dan relevansi solusi.",
           skor: 6,
-          kaidah: "Dilengkapi rubrik penskoran analitik skala 0–4 yang objektif."
+          kaidah: "Dilengkapi rubrik penskoran analitik skala 0-4 yang objektif."
         });
       }
 
@@ -858,8 +834,8 @@
     }
 
     function renderAll(subj, grade, topic) {
-      const school = document.getElementById('schoolName').value;
-      const addr = document.getElementById('schoolAddr').value;
+      const school = document.getElementById("schoolName").value;
+      const addr = document.getElementById("schoolAddr").value;
 
       const htmlNaskah = `
         <div class="kop-box">
@@ -868,21 +844,23 @@
           <div class="kop-judul">ASESMEN SUMATIF AKHIR SEMESTER (ASAS)</div>
           <div class="kop-meta">Mata Pelajaran: <strong>${subj}</strong> &bull; Kelas/Fase: <strong>${grade}</strong> &bull; Topik: <strong>${topic}</strong></div>
         </div>
-        ${currentBank.map(item => `
-          <div class="item-card">
-            <div class="badge-row">
-              <span class="pill">${item.bentuk}</span>
-              <span class="pill">Bloom: ${item.bloom}</span>
-              <span class="pill solo">SOLO: ${item.solo}</span>
-              <span class="pill lit">${item.litnum}</span>
+        ${currentBank.map(function (item) {
+          return `
+            <div class="item-card">
+              <div class="badge-row">
+                <span class="pill">${item.bentuk}</span>
+                <span class="pill">Bloom: ${item.bloom}</span>
+                <span class="pill solo">SOLO: ${item.solo}</span>
+                <span class="pill lit">${item.litnum}</span>
+              </div>
+              ${item.stimulus ? `<div class="stimulus"><strong>Stimulus:</strong> ${item.stimulus}</div>` : ""}
+              <div class="q-text"><strong>${item.no}.</strong> ${item.pertanyaan}</div>
+              ${item.opsi && item.opsi.length ? `<div class="opt-list">${item.opsi.map(function (o) { return `<div>${o}</div>`; }).join("")}</div>` : ""}
             </div>
-            ${item.stimulus ? `<div class="stimulus"><strong>Stimulus:</strong> ${item.stimulus}</div>` : ""}
-            <div class="q-text"><strong>${item.no}.</strong> ${item.pertanyaan}</div>
-            ${item.opsi && item.opsi.length ? `<div class="opt-list">${item.opsi.map(o => `<div>${o}</div>`).join('')}</div>` : ""}
-          </div>
-        `).join('')}
+          `;
+        }).join("")}
       `;
-      document.getElementById('naskahContainer').innerHTML = htmlNaskah;
+      document.getElementById("naskahContainer").innerHTML = htmlNaskah;
 
       const htmlKisi = `
         <table class="grid-tbl">
@@ -897,22 +875,24 @@
             </tr>
           </thead>
           <tbody>
-            ${currentBank.map(item => `
-              <tr>
-                <td><strong>${item.no}</strong></td>
-                <td>${item.bentuk}</td>
-                <td>${item.indikator}</td>
-                <td>${item.bloom}</td>
-                <td>${item.solo}</td>
-                <td>${item.kaidah}</td>
-              </tr>
-            `).join('')}
+            ${currentBank.map(function (item) {
+              return `
+                <tr>
+                  <td><strong>${item.no}</strong></td>
+                  <td>${item.bentuk}</td>
+                  <td>${item.indikator}</td>
+                  <td>${item.bloom}</td>
+                  <td>${item.solo}</td>
+                  <td>${item.kaidah}</td>
+                </tr>
+              `;
+            }).join("")}
           </tbody>
         </table>
       `;
-      document.getElementById('kisiContainer').innerHTML = htmlKisi;
+      document.getElementById("kisiContainer").innerHTML = htmlKisi;
 
-      const totalSkor = currentBank.reduce((acc, x) => acc + (x.skor || 2), 0);
+      const totalSkor = currentBank.reduce(function (acc, x) { return acc + (x.skor || 2); }, 0);
       const htmlRubrik = `
         <div class="stimulus" style="margin-bottom:12px;">
           <strong>Rumus Nilai Akhir:</strong> (Skor Perolehan &divide; ${totalSkor}) &times; 100
@@ -927,18 +907,20 @@
             </tr>
           </thead>
           <tbody>
-            ${currentBank.map(item => `
-              <tr>
-                <td><strong>${item.no}</strong></td>
-                <td><strong>${item.kunci}</strong></td>
-                <td>${item.pembahasan}</td>
-                <td>${item.skor}</td>
-              </tr>
-            `).join('')}
+            ${currentBank.map(function (item) {
+              return `
+                <tr>
+                  <td><strong>${item.no}</strong></td>
+                  <td><strong>${item.kunci}</strong></td>
+                  <td>${item.pembahasan}</td>
+                  <td>${item.skor}</td>
+                </tr>
+              `;
+            }).join("")}
           </tbody>
         </table>
       `;
-      document.getElementById('rubrikContainer').innerHTML = htmlRubrik;
+      document.getElementById("rubrikContainer").innerHTML = htmlRubrik;
     }
 
     function generateOffline() {
@@ -947,24 +929,24 @@
     }
 
     async function generateWithGemini() {
-      const apiKey = document.getElementById('apiKey').value.trim();
+      const apiKey = document.getElementById("apiKey").value.trim();
       if (!apiKey) {
         buildTemplateQuestions();
-        saveDraft("API Key belum diisi — menggunakan Mode Cepat Offline dan menyimpan ke draf lokal.");
+        saveDraft("API Key belum diisi - menggunakan Mode Cepat Offline dan menyimpan ke draf lokal.");
         return;
       }
 
-      const subj = document.getElementById('subject').value;
-      const grade = document.getElementById('gradeLevel').value;
-      const topic = document.getElementById('topic').value;
-      const local = document.getElementById('localContext').value;
-      const cntPG = document.getElementById('cntPG').value;
-      const cntPGK = document.getElementById('cntPGK').value;
-      const cntBS = document.getElementById('cntBS').value;
-      const cntIsian = document.getElementById('cntIsian').value;
-      const cntUraian = document.getElementById('cntUraian').value;
+      const subj = document.getElementById("subject").value;
+      const grade = document.getElementById("gradeLevel").value;
+      const topic = document.getElementById("topic").value;
+      const local = document.getElementById("localContext").value;
+      const cntPG = document.getElementById("cntPG").value;
+      const cntPGK = document.getElementById("cntPGK").value;
+      const cntBS = document.getElementById("cntBS").value;
+      const cntIsian = document.getElementById("cntIsian").value;
+      const cntUraian = document.getElementById("cntUraian").value;
 
-      document.getElementById('statusMsg').textContent = "Menghubungkan ke Gemini AI untuk menyusun soal dinamis standar Pusmendik...";
+      document.getElementById("statusMsg").textContent = "Menghubungkan ke Gemini AI untuk menyusun soal dinamis standar Pusmendik...";
 
       const prompt = `Buatkan naskah soal evaluasi sekolah standar Pusmendik Indonesia dalam format JSON array murni (tanpa markdown) untuk:
 Mata Pelajaran: ${subj}
@@ -977,14 +959,14 @@ Format setiap elemen objek JSON:
 {"no":1,"bentuk":"...","bloom":"C3/C4","solo":"Relational","litnum":"...","indikator":"...","stimulus":"...","pertanyaan":"...","opsi":["A. ..."],"kunci":"...","pembahasan":"...","skor":2,"kaidah":"..."}`;
 
       try {
-        const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(apiKey)}`, {
+        const res = await fetch("https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=" + encodeURIComponent(apiKey), {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({ contents: [{ parts: [{ text: prompt }] }] })
         });
         const data = await res.json();
         let rawText = data.candidates[0].content.parts[0].text;
-        rawText = rawText.replace(/```json/g, '').replace(/```/g, '').trim();
+        rawText = rawText.replace(/```json/g, "").replace(/```/g, "").trim();
         currentBank = JSON.parse(rawText);
         renderAll(subj, grade, topic);
         saveDraft("Berhasil menyusun soal dinamis menggunakan Gemini AI dan menyimpan ke draf lokal.");
@@ -995,8 +977,8 @@ Format setiap elemen objek JSON:
     }
 
     function runAudit() {
-      const txt = document.getElementById('oldQuestionInput').value.trim();
-      const out = document.getElementById('auditResult');
+      const txt = document.getElementById("oldQuestionInput").value.trim();
+      const out = document.getElementById("auditResult");
       if (!txt) {
         out.innerHTML = `<div class="audit-card">Silakan masukkan teks butir soal yang ingin diaudit terlebih dahulu.</div>`;
         return;
@@ -1023,7 +1005,7 @@ Format setiap elemen objek JSON:
         <div class="audit-card">
           <h4 style="margin-bottom:6px; color:#7c5206;">Hasil Telaah Kaidah &amp; Kualitas Butir Soal:</h4>
           <ul style="padding-left:18px;">
-            ${temuan.map(t => `<li style="margin-bottom:5px;">${t}</li>`).join('')}
+            ${temuan.map(function (t) { return `<li style="margin-bottom:5px;">${t}</li>`; }).join("")}
           </ul>
         </div>
       `;
@@ -1032,9 +1014,9 @@ Format setiap elemen objek JSON:
 
     function exportToWord() {
       if (!currentBank.length) buildTemplateQuestions();
-      const naskahHTML = document.getElementById('naskahContainer').innerHTML;
-      const kisiHTML = document.getElementById('kisiContainer').innerHTML;
-      const rubrikHTML = document.getElementById('rubrikContainer').innerHTML;
+      const naskahHTML = document.getElementById("naskahContainer").innerHTML;
+      const kisiHTML = document.getElementById("kisiContainer").innerHTML;
+      const rubrikHTML = document.getElementById("rubrikContainer").innerHTML;
 
       const fullDoc = `
         <html xmlns:o='urn:schemas-microsoft-com:office:office' xmlns:w='urn:schemas-microsoft-com:office:word' xmlns='http://www.w3.org/TR/REC-html40'>
@@ -1064,11 +1046,11 @@ Format setiap elemen objek JSON:
         </html>
       `;
 
-      const blob = new Blob(['﻿', fullDoc], { type: 'application/msword' });
+      const blob = new Blob(["\ufeff", fullDoc], { type: "application/msword" });
       const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
+      const a = document.createElement("a");
       a.href = url;
-      a.download = 'Naskah_dan_Analisis_Soal_AsesmenPro.doc';
+      a.download = "Naskah_dan_Analisis_Soal_AsesmenPro.doc";
       document.body.appendChild(a);
       a.click();
       document.body.removeChild(a);
