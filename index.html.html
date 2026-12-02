@@ -1,0 +1,1084 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AsesmenPro AI — Generator & Telaah Soal Standar Pusmendik</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --navy: #0f1f3d;
+      --navy-soft: #1b365d;
+      --gold: #c59b27;
+      --gold-soft: #fdf6e3;
+      --teal: #0f766e;
+      --bg: #f4f6f9;
+      --surface: #ffffff;
+      --surface-alt: #f8fafc;
+      --ink: #172033;
+      --muted: #5a677d;
+      --line: #dce3ec;
+      --radius-lg: 16px;
+      --radius-md: 11px;
+      --shadow-sm: 0 4px 16px rgba(15, 31, 61, 0.05);
+      --shadow-md: 0 12px 32px rgba(15, 31, 61, 0.08);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background:
+        radial-gradient(circle at 8% 0%, rgba(197, 155, 39, 0.08), transparent 36%),
+        radial-gradient(circle at 92% 10%, rgba(15, 118, 110, 0.07), transparent 38%),
+        var(--bg);
+      color: var(--ink);
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      line-height: 1.58;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* HEADER ELEGAN */
+    .top-banner {
+      background: linear-gradient(125deg, #0b162c 0%, #152b52 58%, #19435c 100%);
+      color: #fff;
+      padding: 20px 28px;
+      border-bottom: 3px solid var(--gold);
+      box-shadow: var(--shadow-md);
+    }
+    .top-inner {
+      max-width: 1400px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+    }
+    .brand-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #f3d27a;
+      margin-bottom: 4px;
+    }
+    .brand-title {
+      font-family: 'Instrument Serif', Georgia, serif;
+      font-size: 1.95rem;
+      font-weight: 400;
+      letter-spacing: 0.01em;
+      line-height: 1.12;
+      color: #ffffff;
+    }
+    .brand-sub {
+      font-size: 0.84rem;
+      color: #d6e0ee;
+      margin-top: 4px;
+    }
+    .creator-pill {
+      background: rgba(255, 255, 255, 0.08);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      border-radius: 12px;
+      padding: 10px 14px;
+      font-size: 0.78rem;
+      line-height: 1.45;
+    }
+    .creator-pill strong { color: #f6dc8e; font-weight: 700; }
+    .creator-pill a {
+      color: #99f6e4;
+      text-decoration: none;
+      font-weight: 600;
+      border-bottom: 1px dashed rgba(153, 246, 228, 0.55);
+    }
+    .creator-pill a:hover { color: #ffffff; border-bottom-style: solid; }
+
+    /* TATA LETAK UTAMA */
+    .workspace {
+      max-width: 1400px;
+      width: 100%;
+      margin: 24px auto;
+      padding: 0 20px;
+      display: grid;
+      grid-template-columns: 385px 1fr;
+      gap: 22px;
+      align-items: start;
+      flex: 1;
+    }
+    @media (max-width: 1020px) {
+      .workspace { grid-template-columns: 1fr; }
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-sm);
+      overflow: hidden;
+    }
+    .card-head {
+      padding: 15px 20px;
+      background: linear-gradient(to right, #fafbfd, #f4f7fb);
+      border-bottom: 1px solid var(--line);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .card-head h2 {
+      font-size: 0.94rem;
+      font-weight: 700;
+      color: var(--navy);
+      letter-spacing: 0.01em;
+    }
+    .draft-pill {
+      font-size: 0.7rem;
+      font-weight: 700;
+      color: #0f766e;
+      background: #e6f7f5;
+      border: 1px solid #b2e5df;
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+    .card-body { padding: 20px; }
+
+    .field { margin-bottom: 13px; }
+    .field label {
+      display: block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: #2c3a52;
+      margin-bottom: 5px;
+    }
+    input[type="text"], input[type="password"], input[type="number"], select, textarea {
+      width: 100%;
+      padding: 9px 12px;
+      border: 1px solid #cbd5e1;
+      border-radius: var(--radius-md);
+      font-family: inherit;
+      font-size: 0.87rem;
+      color: var(--ink);
+      background: #fff;
+      transition: border-color 0.18s ease, box-shadow 0.18s ease;
+    }
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: var(--navy-soft);
+      box-shadow: 0 0 0 3px rgba(27, 54, 93, 0.12);
+    }
+    .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .row-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+
+    .switch-box {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 9px 12px;
+      border-radius: var(--radius-md);
+      background: var(--surface-alt);
+      border: 1px solid var(--line);
+      margin-bottom: 8px;
+      font-size: 0.82rem;
+      font-weight: 500;
+    }
+    .switch-box input[type="checkbox"] {
+      width: 16px;
+      height: 16px;
+      accent-color: var(--navy);
+      cursor: pointer;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 10px 16px;
+      border-radius: var(--radius-md);
+      font-family: inherit;
+      font-size: 0.86rem;
+      font-weight: 700;
+      cursor: pointer;
+      border: none;
+      transition: transform 0.12s ease, box-shadow 0.18s ease, background 0.18s ease;
+    }
+    .btn:active { transform: translateY(1px); }
+    .btn-navy {
+      background: var(--navy);
+      color: #fff;
+      width: 100%;
+      box-shadow: 0 4px 12px rgba(15, 31, 61, 0.18);
+    }
+    .btn-navy:hover { background: #18305c; }
+    .btn-teal {
+      background: linear-gradient(135deg, #0f766e 0%, #164e63 100%);
+      color: #fff;
+      width: 100%;
+      margin-top: 8px;
+      box-shadow: 0 4px 12px rgba(15, 118, 110, 0.18);
+    }
+    .btn-teal:hover { filter: brightness(1.05); }
+    .btn-gold {
+      background: var(--gold-soft);
+      color: #5c4308;
+      border: 1px solid #e3c267;
+      padding: 8px 14px;
+      font-size: 0.82rem;
+    }
+    .btn-gold:hover { background: #faecc4; }
+    .btn-reset {
+      background: #fff;
+      color: var(--muted);
+      border: 1px solid var(--line);
+      width: 100%;
+      margin-top: 8px;
+      padding: 8px 12px;
+      font-size: 0.8rem;
+    }
+    .btn-reset:hover { color: #b91c1c; border-color: #fca5a5; background: #fef2f2; }
+
+    .api-box {
+      background: #f4fbf9;
+      border: 1px solid #bfe8e0;
+      border-radius: var(--radius-md);
+      padding: 10px 12px;
+      margin-bottom: 14px;
+    }
+    .api-box summary {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--teal);
+      cursor: pointer;
+    }
+
+    .status-note {
+      margin-top: 10px;
+      font-size: 0.79rem;
+      font-weight: 600;
+      color: var(--teal);
+      min-height: 20px;
+    }
+
+    /* NAVIGASI TAB */
+    .tab-bar {
+      display: flex;
+      background: var(--surface-alt);
+      border-bottom: 1px solid var(--line);
+      overflow-x: auto;
+      padding: 0 8px;
+    }
+    .tab-item {
+      padding: 13px 16px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--muted);
+      background: none;
+      border: none;
+      border-bottom: 2.5px solid transparent;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: color 0.15s ease, border-color 0.15s ease;
+    }
+    .tab-item:hover { color: var(--navy); }
+    .tab-item.active {
+      color: var(--navy);
+      font-weight: 700;
+      border-bottom-color: var(--gold);
+      background: #fff;
+    }
+    .tab-pane { display: none; padding: 22px; }
+    .tab-pane.active { display: block; }
+
+    /* KOP & KARTU SOAL */
+    .kop-box {
+      text-align: center;
+      border-bottom: 2px solid var(--navy);
+      padding-bottom: 12px;
+      margin-bottom: 18px;
+      position: relative;
+    }
+    .kop-box::after {
+      content: "";
+      display: block;
+      height: 1px;
+      background: var(--gold);
+      margin-top: 10px;
+    }
+    .kop-instansi { font-size: 0.78rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
+    .kop-sekolah {
+      font-family: 'Instrument Serif', Georgia, serif;
+      font-size: 1.65rem;
+      color: var(--navy);
+      line-height: 1.15;
+      margin: 2px 0;
+    }
+    .kop-judul { font-size: 0.96rem; font-weight: 800; letter-spacing: 0.03em; color: var(--ink); }
+    .kop-meta { font-size: 0.8rem; color: var(--muted); margin-top: 4px; }
+
+    .item-card {
+      border: 1px solid var(--line);
+      border-radius: var(--radius-md);
+      padding: 15px 18px;
+      margin-bottom: 14px;
+      background: #fff;
+      transition: border-color 0.15s ease;
+    }
+    .item-card:hover { border-color: #b7c6db; }
+    .badge-row { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 9px; }
+    .pill {
+      font-size: 0.71rem;
+      font-weight: 700;
+      padding: 2px 9px;
+      border-radius: 999px;
+      background: #eef2ff;
+      color: #1e3a8a;
+    }
+    .pill.solo { background: #e6f7f5; color: #0f766e; }
+    .pill.lit { background: #fef7e0; color: #7c5206; }
+
+    .stimulus {
+      background: #f8fafc;
+      border-left: 3.5px solid var(--gold);
+      padding: 10px 14px;
+      border-radius: 0 8px 8px 0;
+      font-size: 0.87rem;
+      color: #263248;
+      margin-bottom: 10px;
+    }
+    .q-text { font-size: 0.92rem; color: var(--ink); white-space: pre-line; }
+    .opt-list { margin-top: 8px; }
+    .opt-list div { font-size: 0.88rem; padding: 2px 0 2px 12px; color: #2b384e; }
+
+    table.grid-tbl {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.82rem;
+      margin-top: 8px;
+    }
+    table.grid-tbl th, table.grid-tbl td {
+      border: 1px solid var(--line);
+      padding: 8px 10px;
+      text-align: left;
+      vertical-align: top;
+    }
+    table.grid-tbl th { background: var(--navy); color: #fff; font-weight: 700; }
+    table.grid-tbl tr:nth-child(even) { background: #f8fafc; }
+
+    .audit-card {
+      background: #fffdf5;
+      border: 1px solid #ebd288;
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      margin-top: 12px;
+      font-size: 0.87rem;
+    }
+
+    /* FOOTER ELEGAN DENGAN IDENTITAS PEMBUAT & KONTAK */
+    footer.app-footer {
+      background: #0d1a33;
+      color: #cbd5e1;
+      border-top: 2px solid var(--gold);
+      padding: 16px 24px;
+      margin-top: 24px;
+      font-size: 0.8rem;
+    }
+    .footer-inner {
+      max-width: 1400px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+    .footer-inner strong { color: #f6dc8e; }
+    .footer-inner a {
+      color: #99f6e4;
+      text-decoration: none;
+      font-weight: 600;
+    }
+    .footer-inner a:hover { text-decoration: underline; }
+  </style>
+</head>
+<body>
+
+  <header class="top-banner">
+    <div class="top-inner">
+      <div>
+        <div class="brand-kicker">Standar Asesmen Kurikulum &amp; Pusmendik</div>
+        <div class="brand-title">AsesmenPro AI — Generator &amp; Telaah Soal</div>
+        <div class="brand-sub">Penyusun Butir Soal, Kisi-Kisi Bloom &amp; SOLO, Rubrik Penskoran, serta Audit Kualitas Soal</div>
+      </div>
+      <div style="display:flex; align-items:center; gap:12px; flex-wrap:wrap;">
+        <div class="creator-pill">
+          <div>Dikembangkan oleh: <strong>Andri Maulana A.</strong> — Pengawas SMP Disdikbud Kab. Kuningan</div>
+          <div>Portal Kontak &amp; Informasi: <a href="https://mkps.pusdipen.id" target="_blank" rel="noopener noreferrer">mkps.pusdipen.id</a></div>
+        </div>
+        <button class="btn btn-gold" onclick="exportToWord()">Unduh Word (.doc)</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="workspace">
+    <!-- PANEL KIRI -->
+    <aside class="card">
+      <div class="card-head">
+        <h2>Konfigurasi Naskah Soal</h2>
+        <span class="draft-pill" id="draftBadge">Draf Lokal Aktif</span>
+      </div>
+      <div class="card-body">
+        <details class="api-box">
+          <summary>Mode AI Dinamis (Opsional — Gemini API Key)</summary>
+          <div style="margin-top:8px;">
+            <label for="apiKey">Google Gemini API Key</label>
+            <input type="password" id="apiKey" placeholder="Tempel AIzaSy... (kosongkan untuk mode offline)" />
+            <p style="font-size:0.74rem; color:#475569; margin-top:4px;">
+              Aktif hanya di sesi browser Anda untuk menyusun soal lintas mata pelajaran secara dinamis.
+            </p>
+          </div>
+        </details>
+
+        <div class="field">
+          <label for="schoolName">Satuan Pendidikan</label>
+          <input type="text" id="schoolName" value="SMP NEGERI 1 LEBAKWANGI" oninput="saveDraft()" />
+        </div>
+        <div class="field">
+          <label for="schoolAddr">Instansi / Wilayah</label>
+          <input type="text" id="schoolAddr" value="Dinas Pendidikan dan Kebudayaan Kabupaten Kuningan" oninput="saveDraft()" />
+        </div>
+
+        <div class="row-2">
+          <div class="field">
+            <label for="subject">Mata Pelajaran</label>
+            <select id="subject" onchange="saveDraft()">
+              <option value="Ilmu Pengetahuan Sosial (IPS)">IPS</option>
+              <option value="Ilmu Pengetahuan Alam (IPA)">IPA</option>
+              <option value="Matematika">Matematika</option>
+              <option value="Bahasa Indonesia">Bahasa Indonesia</option>
+              <option value="Pendidikan Pancasila">Pendidikan Pancasila</option>
+              <option value="Bahasa Inggris">Bahasa Inggris</option>
+              <option value="Informatika / Koding & KA">Informatika / Koding &amp; KA</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="gradeLevel">Kelas / Fase</label>
+            <select id="gradeLevel" onchange="saveDraft()">
+              <option value="VII / Fase D">Kelas VII (Fase D)</option>
+              <option value="VIII / Fase D">Kelas VIII (Fase D)</option>
+              <option value="IX / Fase D">Kelas IX (Fase D)</option>
+              <option value="V / Fase C">Kelas V (Fase C)</option>
+              <option value="X / Fase E">Kelas X (Fase E)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="topic">Topik / Capaian Pembelajaran</label>
+          <input type="text" id="topic" value="Interaksi Antarruang, Aktivitas Ekonomi, dan Mitigasi Bencana" oninput="saveDraft()" />
+        </div>
+
+        <div class="field">
+          <label for="localContext">Konteks Lokal Daerah</label>
+          <input type="text" id="localContext" value="Kabupaten Kuningan, lereng Gunung Ciremai, UMKM lokal, dan jalur distribusi Cirebon–Kuningan" oninput="saveDraft()" />
+        </div>
+
+        <label style="display:block; font-size:0.78rem; font-weight:700; color:#2c3a52; margin-bottom:5px;">Komposisi Jumlah Butir</label>
+        <div class="row-3" style="margin-bottom:8px;">
+          <div>
+            <span style="font-size:0.72rem; color:var(--muted);">PG Tunggal</span>
+            <input type="number" id="cntPG" value="3" min="0" max="20" onchange="saveDraft()" />
+          </div>
+          <div>
+            <span style="font-size:0.72rem; color:var(--muted);">PG Kompleks</span>
+            <input type="number" id="cntPGK" value="2" min="0" max="10" onchange="saveDraft()" />
+          </div>
+          <div>
+            <span style="font-size:0.72rem; color:var(--muted);">Benar-Salah</span>
+            <input type="number" id="cntBS" value="1" min="0" max="10" onchange="saveDraft()" />
+          </div>
+        </div>
+        <div class="row-2" style="margin-bottom:12px;">
+          <div>
+            <span style="font-size:0.72rem; color:var(--muted);">Isian Singkat</span>
+            <input type="number" id="cntIsian" value="2" min="0" max="10" onchange="saveDraft()" />
+          </div>
+          <div>
+            <span style="font-size:0.72rem; color:var(--muted);">Uraian Analitis</span>
+            <input type="number" id="cntUraian" value="2" min="0" max="10" onchange="saveDraft()" />
+          </div>
+        </div>
+
+        <div class="switch-box">
+          <span>Stimulus Literasi Kontekstual</span>
+          <input type="checkbox" id="optLiterasi" checked onchange="saveDraft()" />
+        </div>
+        <div class="switch-box">
+          <span>Penalaran Numerasi Terapan</span>
+          <input type="checkbox" id="optNumerasi" checked onchange="saveDraft()" />
+        </div>
+
+        <button class="btn btn-navy" onclick="generateOffline()">Susun Naskah (Mode Cepat Offline)</button>
+        <button class="btn btn-teal" onclick="generateWithGemini()">Susun Naskah Dinamis (AI Gemini API)</button>
+        <button class="btn btn-reset" onclick="resetDraft()">Reset Draf Lokal ke Bawaan</button>
+        <div id="statusMsg" class="status-note"></div>
+      </div>
+    </aside>
+
+    <!-- PANEL KANAN -->
+    <section class="card">
+      <div class="tab-bar">
+        <button class="tab-item active" onclick="switchTab('tab-naskah', this)">1. Naskah Soal Siap Cetak</button>
+        <button class="tab-item" onclick="switchTab('tab-kisi', this)">2. Kisi-Kisi Bloom &amp; SOLO</button>
+        <button class="tab-item" onclick="switchTab('tab-rubrik', this)">3. Kunci &amp; Rubrik Penskoran</button>
+        <button class="tab-item" onclick="switchTab('tab-audit', this)">4. Audit Soal Lama Guru</button>
+      </div>
+
+      <div id="tab-naskah" class="tab-pane active">
+        <div id="naskahContainer"></div>
+      </div>
+
+      <div id="tab-kisi" class="tab-pane">
+        <h3 style="font-size:1rem; color:var(--navy); margin-bottom:4px;">Matriks Kisi-Kisi &amp; Validasi Kaidah Pusmendik</h3>
+        <p style="font-size:0.83rem; color:var(--muted); margin-bottom:10px;">
+          Pemetaan setiap butir soal berdasarkan Taksonomi Bloom Revisi, Taksonomi SOLO, serta kaidah materi, konstruksi, dan bahasa.
+        </p>
+        <div id="kisiContainer"></div>
+      </div>
+
+      <div id="tab-rubrik" class="tab-pane">
+        <h3 style="font-size:1rem; color:var(--navy); margin-bottom:4px;">Kunci Jawaban, Pembahasan, &amp; Rubrik Penskoran</h3>
+        <p style="font-size:0.83rem; color:var(--muted); margin-bottom:10px;">
+          Panduan penskoran objektif untuk menjaga konsistensi penilaian hasil belajar peserta didik.
+        </p>
+        <div id="rubrikContainer"></div>
+      </div>
+
+      <div id="tab-audit" class="tab-pane">
+        <h3 style="font-size:1rem; color:var(--navy); margin-bottom:4px;">Audit Kualitas Butir Soal Mandiri</h3>
+        <p style="font-size:0.83rem; color:var(--muted); margin-bottom:10px;">
+          Tempelkan draf butir soal lama untuk meninjau potensi pelanggaran kaidah penulisan soal, dominasi hafalan C1, atau peluang penguatan numerasi.
+        </p>
+        <textarea id="oldQuestionInput" rows="5" placeholder="Tempelkan teks butir soal lama yang ingin diaudit di sini..." oninput="saveDraft()"></textarea>
+        <button class="btn btn-navy" style="margin-top:10px; width:auto;" onclick="runAudit()">Jalankan Audit Kualitas Soal</button>
+        <div id="auditResult"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="app-footer">
+    <div class="footer-inner">
+      <div>
+        <strong>AsesmenPro AI</strong> — Dibuat oleh <strong>Andri Maulana A.</strong> (Pengawas SMP Disdikbud Kab. Kuningan)
+      </div>
+      <div>
+        Kontak &amp; Layanan Informasi: <a href="https://mkps.pusdipen.id" target="_blank" rel="noopener noreferrer">mkps.pusdipen.id</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const DRAFT_STORAGE_KEY = "asesmenpro_local_draft_v1";
+    let currentBank = [];
+
+    function switchTab(tabId, btn) {
+      document.querySelectorAll('.tab-pane').forEach(el => el.classList.remove('active'));
+      document.querySelectorAll('.tab-item').forEach(el => el.classList.remove('active'));
+      document.getElementById(tabId).classList.add('active');
+      btn.classList.add('active');
+    }
+
+    function saveDraft(customNote) {
+      try {
+        const payload = {
+          schoolName: document.getElementById('schoolName').value,
+          schoolAddr: document.getElementById('schoolAddr').value,
+          subject: document.getElementById('subject').value,
+          gradeLevel: document.getElementById('gradeLevel').value,
+          topic: document.getElementById('topic').value,
+          localContext: document.getElementById('localContext').value,
+          cntPG: document.getElementById('cntPG').value,
+          cntPGK: document.getElementById('cntPGK').value,
+          cntBS: document.getElementById('cntBS').value,
+          cntIsian: document.getElementById('cntIsian').value,
+          cntUraian: document.getElementById('cntUraian').value,
+          optLiterasi: document.getElementById('optLiterasi').checked,
+          optNumerasi: document.getElementById('optNumerasi').checked,
+          oldQuestionInput: document.getElementById('oldQuestionInput').value,
+          bank: currentBank,
+          savedAt: new Date().toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' })
+        };
+        localStorage.setItem(DRAFT_STORAGE_KEY, JSON.stringify(payload));
+        const badge = document.getElementById('draftBadge');
+        if (badge) badge.textContent = `Tersimpan ${payload.savedAt}`;
+        if (customNote) {
+          document.getElementById('statusMsg').textContent = customNote;
+        }
+      } catch (e) {
+        // Abaikan jika penyimpanan lokal dibatasi oleh mode penjelajahan browser
+      }
+    }
+
+    function loadDraft() {
+      try {
+        const raw = localStorage.getItem(DRAFT_STORAGE_KEY);
+        if (!raw) return false;
+        const d = JSON.parse(raw);
+        if (d.schoolName !== undefined) document.getElementById('schoolName').value = d.schoolName;
+        if (d.schoolAddr !== undefined) document.getElementById('schoolAddr').value = d.schoolAddr;
+        if (d.subject !== undefined) document.getElementById('subject').value = d.subject;
+        if (d.gradeLevel !== undefined) document.getElementById('gradeLevel').value = d.gradeLevel;
+        if (d.topic !== undefined) document.getElementById('topic').value = d.topic;
+        if (d.localContext !== undefined) document.getElementById('localContext').value = d.localContext;
+        if (d.cntPG !== undefined) document.getElementById('cntPG').value = d.cntPG;
+        if (d.cntPGK !== undefined) document.getElementById('cntPGK').value = d.cntPGK;
+        if (d.cntBS !== undefined) document.getElementById('cntBS').value = d.cntBS;
+        if (d.cntIsian !== undefined) document.getElementById('cntIsian').value = d.cntIsian;
+        if (d.cntUraian !== undefined) document.getElementById('cntUraian').value = d.cntUraian;
+        if (d.optLiterasi !== undefined) document.getElementById('optLiterasi').checked = Boolean(d.optLiterasi);
+        if (d.optNumerasi !== undefined) document.getElementById('optNumerasi').checked = Boolean(d.optNumerasi);
+        if (d.oldQuestionInput !== undefined) document.getElementById('oldQuestionInput').value = d.oldQuestionInput;
+
+        if (Array.isArray(d.bank) && d.bank.length > 0) {
+          currentBank = d.bank;
+          renderAll(
+            document.getElementById('subject').value,
+            document.getElementById('gradeLevel').value,
+            document.getElementById('topic').value
+          );
+          const badge = document.getElementById('draftBadge');
+          if (badge && d.savedAt) badge.textContent = `Draf ${d.savedAt}`;
+          document.getElementById('statusMsg').textContent = "Draf lokal otomatis dipulihkan dari browser Anda.";
+          return true;
+        }
+      } catch (e) {
+        return false;
+      }
+      return false;
+    }
+
+    function resetDraft() {
+      try {
+        localStorage.removeItem(DRAFT_STORAGE_KEY);
+      } catch (e) {}
+      document.getElementById('schoolName').value = "SMP NEGERI 1 LEBAKWANGI";
+      document.getElementById('schoolAddr').value = "Dinas Pendidikan dan Kebudayaan Kabupaten Kuningan";
+      document.getElementById('subject').value = "Ilmu Pengetahuan Sosial (IPS)";
+      document.getElementById('gradeLevel').value = "VII / Fase D";
+      document.getElementById('topic').value = "Interaksi Antarruang, Aktivitas Ekonomi, dan Mitigasi Bencana";
+      document.getElementById('localContext').value = "Kabupaten Kuningan, lereng Gunung Ciremai, UMKM lokal, dan jalur distribusi Cirebon–Kuningan";
+      document.getElementById('cntPG').value = 3;
+      document.getElementById('cntPGK').value = 2;
+      document.getElementById('cntBS').value = 1;
+      document.getElementById('cntIsian').value = 2;
+      document.getElementById('cntUraian').value = 2;
+      document.getElementById('optLiterasi').checked = true;
+      document.getElementById('optNumerasi').checked = true;
+      document.getElementById('oldQuestionInput').value = "";
+      document.getElementById('auditResult').innerHTML = "";
+      buildTemplateQuestions();
+      const badge = document.getElementById('draftBadge');
+      if (badge) badge.textContent = "Draf Lokal Aktif";
+      document.getElementById('statusMsg').textContent = "Draf lokal dibersihkan dan dikembalikan ke pengaturan awal.";
+    }
+
+    function buildTemplateQuestions() {
+      const subj = document.getElementById('subject').value;
+      const grade = document.getElementById('gradeLevel').value;
+      const topic = document.getElementById('topic').value;
+      const local = document.getElementById('localContext').value;
+      const cntPG = parseInt(document.getElementById('cntPG').value) || 0;
+      const cntPGK = parseInt(document.getElementById('cntPGK').value) || 0;
+      const cntBS = parseInt(document.getElementById('cntBS').value) || 0;
+      const cntIsian = parseInt(document.getElementById('cntIsian').value) || 0;
+      const cntUraian = parseInt(document.getElementById('cntUraian').value) || 0;
+      const useLit = document.getElementById('optLiterasi').checked;
+      const useNum = document.getElementById('optNumerasi').checked;
+
+      const items = [];
+      let no = 1;
+
+      for (let i = 0; i < cntPG; i++) {
+        if (i === 0 && useNum) {
+          items.push({
+            no: no++,
+            bentuk: "Pilihan Ganda",
+            bloom: "C4 (Menganalisis)",
+            solo: "Relational",
+            litnum: "Numerasi & Literasi Finansial",
+            indikator: `Menganalisis efisiensi biaya distribusi pada konteks ${local}`,
+            stimulus: `Pelaku UMKM di ${local} memproduksi komoditas unggulan dengan biaya pokok Rp80.000/unit. Pengiriman langsung via ekspedisi memerlukan ongkos kirim Rp20.000/unit, sedangkan melalui agen distributor harga akhir kepada konsumen menjadi Rp115.000/unit karena mencakup margin agen dan pengiriman massal.`,
+            pertanyaan: "Berdasarkan data biaya tersebut, simpulan yang paling logis mengenai peran lembaga distribusi adalah ....",
+            opsi: [
+              "A. Memperluas jangkauan pemasaran produk meski menambah komponen biaya hingga ke konsumen",
+              "B. Menghapus seluruh biaya transportasi sehingga harga akhir selalu lebih rendah dari biaya produksi",
+              "C. Menggantikan proses produksi sehingga pelaku usaha tidak perlu mengolah bahan baku",
+              "D. Menyamakan harga jual di seluruh wilayah tanpa memperhitungkan jarak pengiriman"
+            ],
+            kunci: "A",
+            pembahasan: "Pengiriman langsung berbiaya Rp100.000/unit sedangkan via agen Rp115.000/unit (selisih Rp15.000), namun saluran distribusi memperluas jangkauan pasar.",
+            skor: 2,
+            kaidah: "Memenuhi kaidah materi, konstruksi (opsi homogen A–D), dan bahasa baku."
+          });
+        } else {
+          items.push({
+            no: no++,
+            bentuk: "Pilihan Ganda",
+            bloom: "C3 (Mengaplikasikan)",
+            solo: "Relational",
+            litnum: useLit ? "Literasi Informasi" : "Konseptual",
+            indikator: `Menerapkan konsep ${topic} pada fenomena di ${local}`,
+            stimulus: useLit ? `Pengamatan kondisi wilayah pada ${local} menunjukkan adanya perbedaan potensi sumber daya antarwilayah serta kerentanan lingkungan saat curah hujan ekstrem meningkat.` : "",
+            pertanyaan: `Langkah strategis berbasis konsep ${topic} yang paling tepat untuk menjawab tantangan pada konteks tersebut adalah ....`,
+            opsi: [
+              "A. Mengoptimalkan kerja sama saling melengkapi antarwilayah disertai mitigasi lingkungan terencana",
+              "B. Menghentikan seluruh pertukaran barang antarwilayah agar sumber daya tidak berkurang",
+              "C. Memusatkan seluruh aktivitas ekonomi pada satu titik tanpa memperhatikan daya dukung lahan",
+              "D. Menunggu bencana terjadi sebelum menyusun jalur evakuasi maupun tata ruang wilayah"
+            ],
+            kunci: "A",
+            pembahasan: "Interaksi saling melengkapi (complementarity) dan mitigasi prabencana merupakan pendekatan yang berkelanjutan.",
+            skor: 2,
+            kaidah: "Pokok soal dirumuskan jelas tanpa petunjuk yang mengarah pada jawaban."
+          });
+        }
+      }
+
+      for (let i = 0; i < cntPGK; i++) {
+        items.push({
+          no: no++,
+          bentuk: "Pilihan Ganda Kompleks",
+          bloom: "C4 (Menganalisis)",
+          solo: "Multistructural – Relational",
+          litnum: "Literasi Kritis",
+          indikator: `Mengevaluasi dua dampak/solusi utama terkait ${topic}`,
+          stimulus: `Laporan pemantauan lingkungan dan sosial di ${local} mencatat perubahan pola cuaca musiman serta meningkatnya kebutuhan distribusi komoditas antardaerah.`,
+          pertanyaan: "Pilihlah DUA pernyataan yang paling tepat sebagai bentuk adaptasi dan penguatan sistem sosial-ekonomi masyarakat! (Beri tanda centang √ pada dua pilihan benar)",
+          opsi: [
+            "[  ] A. Membangun sarana penampungan air serta menyesuaikan pola kerja dengan prakiraan cuaca",
+            "[  ] B. Membuka seluruh kawasan lindung di hulu agar aliran air langsung menuju permukiman",
+            "[  ] C. Memanfaatkan pemetaan digital untuk mengefisienkan rute dan estimasi biaya distribusi",
+            "[  ] D. Menghilangkan seluruh aturan adat dan norma sosial agar interaksi warga bebas konflik"
+          ],
+          kunci: "A dan C",
+          pembahasan: "Opsi A (adaptasi ekologis) dan Opsi C (efisiensi logistik berbasis peta digital) merupakan langkah logis dan terukur.",
+          skor: 4,
+          kaidah: "Jumlah jawaban benar dinyatakan eksplisit (DUA pernyataan) dan pengecoh masuk akal."
+        });
+      }
+
+      for (let i = 0; i < cntBS; i++) {
+        items.push({
+          no: no++,
+          bentuk: "Benar - Salah",
+          bloom: "C4 (Mengevaluasi)",
+          solo: "Relational",
+          litnum: "Evaluasi Miskonsepsi",
+          indikator: `Menguji ketepatan konsep ${topic} melalui evaluasi pernyataan`,
+          stimulus: "Bacalah setiap pernyataan berikut dengan cermat, lalu tentukan nilai kebenarannya (Benar atau Salah) berdasarkan konsep keilmuan!",
+          pertanyaan: "1) Pembuatan terasering pada lahan miring merupakan mitigasi struktural untuk memperlambat aliran permukaan air.
+2) Perubahan cuaca harian yang berlangsung singkat memiliki arti yang sama persis dengan perubahan iklim jangka panjang.
+3) Alih fungsi daerah resapan air menjadi kawasan kedap air meningkatkan risiko genangan saat curah hujan tinggi.",
+          opsi: [
+            "Pernyataan 1: [  ] Benar   [  ] Salah",
+            "Pernyataan 2: [  ] Benar   [  ] Salah",
+            "Pernyataan 3: [  ] Benar   [  ] Salah"
+          ],
+          kunci: "1: Benar | 2: Salah | 3: Benar",
+          pembahasan: "Pernyataan 2 salah karena cuaca bersifat harian/singkat, sedangkan iklim adalah rata-rata kondisi atmosfer jangka panjang (minimal 30 tahun).",
+          skor: 6,
+          kaidah: "Menghindari pernyataan absurd; menguji miskonsepsi umum antara cuaca dan iklim."
+        });
+      }
+
+      for (let i = 0; i < cntIsian; i++) {
+        if (i === 0 && useNum) {
+          items.push({
+            no: no++,
+            bentuk: "Uraian Singkat",
+            bloom: "C3 (Mengaplikasikan)",
+            solo: "Relational",
+            litnum: "Numerasi Konversi Waktu",
+            indikator: "Menghitung konversi waktu perjalanan lintas zona waktu di Indonesia",
+            stimulus: "",
+            pertanyaan: "Sebuah kendaraan logistik atau penerbangan berangkat dari wilayah WIB pukul 07.30 WIB menuju wilayah WITA dengan lama perjalanan 1 jam 50 menit. Pukul berapakah tiba di tujuan menurut waktu setempat? (Isi dengan format JJ.MM WITA)",
+            opsi: [],
+            kunci: "10.20 WITA",
+            pembahasan: "07.30 WIB + 1 jam 50 menit = 09.20 WIB. Karena WITA lebih cepat 1 jam dari WIB, maka 09.20 + 1 jam = 10.20 WITA.",
+            skor: 2,
+            kaidah: "Jawaban singkat, tunggal, dan terukur secara matematis."
+          });
+        } else {
+          items.push({
+            no: no++,
+            bentuk: "Uraian Singkat",
+            bloom: "C2 (Memahami)",
+            solo: "Unistructural",
+            litnum: "Konsep Dasar",
+            indikator: `Mengidentifikasi istilah kunci pada materi ${topic}`,
+            stimulus: "",
+            pertanyaan: `Kegiatan ekonomi yang bertujuan menghasilkan barang atau menambah nilai guna suatu barang dan jasa untuk memenuhi kebutuhan manusia disebut kegiatan ............................`,
+            opsi: [],
+            kunci: "Produksi",
+            pembahasan: "Produksi adalah kegiatan menciptakan atau menambah nilai guna barang/jasa.",
+            skor: 2,
+            kaidah: "Rumusan kalimat jelas dengan satu jawaban pasti."
+          });
+        }
+      }
+
+      for (let i = 0; i < cntUraian; i++) {
+        items.push({
+          no: no++,
+          bentuk: "Uraian Analitis",
+          bloom: "C4 (Menganalisis)",
+          solo: "Extended Abstract",
+          litnum: useNum ? "Numerasi & Penalaran Kritis" : "Literasi & Penalaran Kritis",
+          indikator: `Menganalisis hubungan sebab-akibat dan merumuskan solusi pada ${topic}`,
+          stimulus: `Konteks Studi Kasus (${local}): Terjadi peningkatan kebutuhan pangan dan kerentanan cuaca ekstrem yang memengaruhi kelancaran distribusi barang antarwilayah.`,
+          pertanyaan: i === 0 && useNum
+            ? "Bandingkan dua skema pengiriman 100 paket barang: Skema A (ongkos satuan Rp5.000/paket) dan Skema B (ongkos grosir Rp150.000 untuk seluruh 100 paket ditambah biaya admin Rp2.000/paket). Hitunglah selisih biaya per paket dan tentukan skema yang lebih efisien!"
+            : `Jelaskan hubungan sebab-akibat antara kondisi geografis/ruang pada ${local} dengan aktivitas ekonomi masyarakat, serta berikan 2 solusi konkret untuk menjaga keberlanjutannya!`,
+          opsi: [],
+          kunci: i === 0 && useNum
+            ? "Skema A = Rp5.000/paket; Skema B = (Rp150.000/100) + Rp2.000 = Rp3.500/paket. Skema B lebih efisien dengan selisih hemat Rp1.500/paket (Rp150.000 total)."
+            : "Skor 4: Menjelaskan keterkaitan ruang–ekonomi secara logis (2 poin) + 2 solusi aplikatif dan kontekstual (2 poin).",
+          pembahasan: "Rubrik terukur skala 0–4 berdasarkan ketepatan analisis, perhitungan, dan relevansi solusi.",
+          skor: 6,
+          kaidah: "Dilengkapi rubrik penskoran analitik skala 0–4 yang objektif."
+        });
+      }
+
+      currentBank = items;
+      renderAll(subj, grade, topic);
+      saveDraft();
+    }
+
+    function renderAll(subj, grade, topic) {
+      const school = document.getElementById('schoolName').value;
+      const addr = document.getElementById('schoolAddr').value;
+
+      const htmlNaskah = `
+        <div class="kop-box">
+          <div class="kop-instansi">${addr}</div>
+          <div class="kop-sekolah">${school}</div>
+          <div class="kop-judul">ASESMEN SUMATIF AKHIR SEMESTER (ASAS)</div>
+          <div class="kop-meta">Mata Pelajaran: <strong>${subj}</strong> &bull; Kelas/Fase: <strong>${grade}</strong> &bull; Topik: <strong>${topic}</strong></div>
+        </div>
+        ${currentBank.map(item => `
+          <div class="item-card">
+            <div class="badge-row">
+              <span class="pill">${item.bentuk}</span>
+              <span class="pill">Bloom: ${item.bloom}</span>
+              <span class="pill solo">SOLO: ${item.solo}</span>
+              <span class="pill lit">${item.litnum}</span>
+            </div>
+            ${item.stimulus ? `<div class="stimulus"><strong>Stimulus:</strong> ${item.stimulus}</div>` : ""}
+            <div class="q-text"><strong>${item.no}.</strong> ${item.pertanyaan}</div>
+            ${item.opsi && item.opsi.length ? `<div class="opt-list">${item.opsi.map(o => `<div>${o}</div>`).join('')}</div>` : ""}
+          </div>
+        `).join('')}
+      `;
+      document.getElementById('naskahContainer').innerHTML = htmlNaskah;
+
+      const htmlKisi = `
+        <table class="grid-tbl">
+          <thead>
+            <tr>
+              <th>No</th>
+              <th>Bentuk</th>
+              <th>Indikator Pencapaian</th>
+              <th>Bloom</th>
+              <th>SOLO</th>
+              <th>Validasi Kaidah Pusmendik</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${currentBank.map(item => `
+              <tr>
+                <td><strong>${item.no}</strong></td>
+                <td>${item.bentuk}</td>
+                <td>${item.indikator}</td>
+                <td>${item.bloom}</td>
+                <td>${item.solo}</td>
+                <td>${item.kaidah}</td>
+              </tr>
+            `).join('')}
+          </tbody>
+        </table>
+      `;
+      document.getElementById('kisiContainer').innerHTML = htmlKisi;
+
+      const totalSkor = currentBank.reduce((acc, x) => acc + (x.skor || 2), 0);
+      const htmlRubrik = `
+        <div class="stimulus" style="margin-bottom:12px;">
+          <strong>Rumus Nilai Akhir:</strong> (Skor Perolehan &divide; ${totalSkor}) &times; 100
+        </div>
+        <table class="grid-tbl">
+          <thead>
+            <tr>
+              <th>No</th>
+              <th>Kunci Jawaban / Kriteria Rubrik</th>
+              <th>Rasional &amp; Pembahasan</th>
+              <th>Bobot</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${currentBank.map(item => `
+              <tr>
+                <td><strong>${item.no}</strong></td>
+                <td><strong>${item.kunci}</strong></td>
+                <td>${item.pembahasan}</td>
+                <td>${item.skor}</td>
+              </tr>
+            `).join('')}
+          </tbody>
+        </table>
+      `;
+      document.getElementById('rubrikContainer').innerHTML = htmlRubrik;
+    }
+
+    function generateOffline() {
+      buildTemplateQuestions();
+      saveDraft("Naskah soal, kisi-kisi Bloom/SOLO, dan rubrik berhasil disusun serta disimpan di draf lokal.");
+    }
+
+    async function generateWithGemini() {
+      const apiKey = document.getElementById('apiKey').value.trim();
+      if (!apiKey) {
+        buildTemplateQuestions();
+        saveDraft("API Key belum diisi — menggunakan Mode Cepat Offline dan menyimpan ke draf lokal.");
+        return;
+      }
+
+      const subj = document.getElementById('subject').value;
+      const grade = document.getElementById('gradeLevel').value;
+      const topic = document.getElementById('topic').value;
+      const local = document.getElementById('localContext').value;
+      const cntPG = document.getElementById('cntPG').value;
+      const cntPGK = document.getElementById('cntPGK').value;
+      const cntBS = document.getElementById('cntBS').value;
+      const cntIsian = document.getElementById('cntIsian').value;
+      const cntUraian = document.getElementById('cntUraian').value;
+
+      document.getElementById('statusMsg').textContent = "Menghubungkan ke Gemini AI untuk menyusun soal dinamis standar Pusmendik...";
+
+      const prompt = `Buatkan naskah soal evaluasi sekolah standar Pusmendik Indonesia dalam format JSON array murni (tanpa markdown) untuk:
+Mata Pelajaran: ${subj}
+Kelas/Fase: ${grade}
+Topik: ${topic}
+Konteks Lokal: ${local}
+Jumlah soal: ${cntPG} Pilihan Ganda (opsi A-D), ${cntPGK} Pilihan Ganda Kompleks (pilih 2 benar), ${cntBS} Benar-Salah (3 pernyataan), ${cntIsian} Isian Singkat, ${cntUraian} Uraian Analitis.
+Wajib ada stimulus literasi dan minimal 2 soal numerasi kontekstual. Hindari hafalan C1 murni.
+Format setiap elemen objek JSON:
+{"no":1,"bentuk":"...","bloom":"C3/C4","solo":"Relational","litnum":"...","indikator":"...","stimulus":"...","pertanyaan":"...","opsi":["A. ..."],"kunci":"...","pembahasan":"...","skor":2,"kaidah":"..."}`;
+
+      try {
+        const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(apiKey)}`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ contents: [{ parts: [{ text: prompt }] }] })
+        });
+        const data = await res.json();
+        let rawText = data.candidates[0].content.parts[0].text;
+        rawText = rawText.replace(/```json/g, '').replace(/```/g, '').trim();
+        currentBank = JSON.parse(rawText);
+        renderAll(subj, grade, topic);
+        saveDraft("Berhasil menyusun soal dinamis menggunakan Gemini AI dan menyimpan ke draf lokal.");
+      } catch (err) {
+        buildTemplateQuestions();
+        saveDraft("Gagal terhubung ke API (" + err.message + "). Menggunakan hasil Mode Cepat Offline.");
+      }
+    }
+
+    function runAudit() {
+      const txt = document.getElementById('oldQuestionInput').value.trim();
+      const out = document.getElementById('auditResult');
+      if (!txt) {
+        out.innerHTML = `<div class="audit-card">Silakan masukkan teks butir soal yang ingin diaudit terlebih dahulu.</div>`;
+        return;
+      }
+
+      const temuan = [];
+      if (/\d+0\d+[’']/.test(txt)) {
+        temuan.push("<strong>Kesalahan Simbol Astronomis:</strong> Ditemukan angka '0' yang dipakai sebagai pengganti simbol derajat (&deg;). Perbaiki menjadi simbol derajat baku (&deg;).");
+      }
+      if (/sebutkan|tuliskan|adalah\s*\.\.\.\./i.test(txt) && txt.length < 140) {
+        temuan.push("<strong>Dominasi Hafalan (C1 / Unistructural):</strong> Soal terlalu pendek dan langsung menanyakan definisi atau daftar tanpa stimulus penalaran.");
+      }
+      if (/menebang pohon.*mencegah|membuang sampah.*mencegah/i.test(txt)) {
+        temuan.push("<strong>Pernyataan Pengecoh Tidak Realistis:</strong> Pernyataan terlalu ekstrem sehingga mudah ditebak peserta didik tanpa pemahaman konsep mendalam.");
+      }
+      if (!/\d/.test(txt)) {
+        temuan.push("<strong>Peluang Penguatan Numerasi:</strong> Butir soal belum memuat data kuantitatif, selisih biaya, skala, atau konversi waktu.");
+      }
+      if (temuan.length === 0) {
+        temuan.push("<strong>Struktur Dasar Baik:</strong> Tidak ditemukan cacat tipografi mencolok. Pastikan tetap dilengkapi stimulus kontekstual dan rubrik penskoran yang terukur.");
+      }
+
+      out.innerHTML = `
+        <div class="audit-card">
+          <h4 style="margin-bottom:6px; color:#7c5206;">Hasil Telaah Kaidah &amp; Kualitas Butir Soal:</h4>
+          <ul style="padding-left:18px;">
+            ${temuan.map(t => `<li style="margin-bottom:5px;">${t}</li>`).join('')}
+          </ul>
+        </div>
+      `;
+      saveDraft();
+    }
+
+    function exportToWord() {
+      if (!currentBank.length) buildTemplateQuestions();
+      const naskahHTML = document.getElementById('naskahContainer').innerHTML;
+      const kisiHTML = document.getElementById('kisiContainer').innerHTML;
+      const rubrikHTML = document.getElementById('rubrikContainer').innerHTML;
+
+      const fullDoc = `
+        <html xmlns:o='urn:schemas-microsoft-com:office:office' xmlns:w='urn:schemas-microsoft-com:office:word' xmlns='http://www.w3.org/TR/REC-html40'>
+        <head><meta charset='utf-8'><title>Naskah Soal AsesmenPro</title>
+        <style>
+          body { font-family: Calibri, sans-serif; font-size: 11pt; color: #172033; }
+          table { border-collapse: collapse; width: 100%; margin-top: 10px; }
+          th, td { border: 1px solid #64748b; padding: 6px 8px; text-align: left; }
+          th { background-color: #0f1f3d; color: #ffffff; }
+          .item-card { margin-bottom: 12px; }
+          .stimulus { background: #f1f5f9; border-left: 3px solid #c59b27; padding: 8px; margin-bottom: 6px; }
+          .doc-footer { margin-top: 24px; padding-top: 10px; border-top: 1px solid #94a3b8; font-size: 9pt; color: #475569; }
+        </style>
+        </head>
+        <body>
+          ${naskahHTML}
+          <br clear="all" style="page-break-before:always" />
+          <h2>LAMPIRAN 1: KISI-KISI &amp; VALIDASI KAIDAH</h2>
+          ${kisiHTML}
+          <br clear="all" style="page-break-before:always" />
+          <h2>LAMPIRAN 2: KUNCI JAWABAN &amp; RUBRIK PENSKORAN</h2>
+          ${rubrikHTML}
+          <div class="doc-footer">
+            Dikembangkan oleh Andri Maulana A. — Pengawas SMP Disdikbud Kab. Kuningan | Kontak &amp; Portal: mkps.pusdipen.id
+          </div>
+        </body>
+        </html>
+      `;
+
+      const blob = new Blob(['﻿', fullDoc], { type: 'application/msword' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'Naskah_dan_Analisis_Soal_AsesmenPro.doc';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+    }
+
+    if (!loadDraft()) {
+      buildTemplateQuestions();
+    }
+  </script>
+</body>
+</html>
