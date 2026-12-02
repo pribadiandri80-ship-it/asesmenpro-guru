@@ -663,71 +663,786 @@
       document.getElementById("statusMsg").textContent = "Draf lokal dibersihkan dan dikembalikan ke pengaturan awal.";
     }
 
-    function buildTemplateQuestions() {
-      const subj = document.getElementById("subject").value;
-      const grade = document.getElementById("gradeLevel").value;
-      const topic = document.getElementById("topic").value;
-      const local = document.getElementById("localContext").value;
-      const cntPG = parseInt(document.getElementById("cntPG").value, 10) || 0;
-      const cntPGK = parseInt(document.getElementById("cntPGK").value, 10) || 0;
-      const cntBS = parseInt(document.getElementById("cntBS").value, 10) || 0;
-      const cntIsian = parseInt(document.getElementById("cntIsian").value, 10) || 0;
-      const cntUraian = parseInt(document.getElementById("cntUraian").value, 10) || 0;
-      const useLit = document.getElementById("optLiterasi").checked;
-      const useNum = document.getElementById("optNumerasi").checked;
+    function getSubjectBank(subj, grade, topic, local, useLit, useNum) {
+      const s = (subj || "").toLowerCase();
 
-      const items = [];
-      let no = 1;
-
-      for (let i = 0; i < cntPG; i++) {
-        if (i === 0 && useNum) {
-          items.push({
-            no: no++,
+      if (s.includes("ipa")) {
+        return {
+          pgNum: {
             bentuk: "Pilihan Ganda",
             bloom: "C4 (Menganalisis)",
             solo: "Relational",
-            litnum: "Numerasi & Literasi Finansial",
-            indikator: "Menganalisis efisiensi biaya distribusi pada konteks " + local,
-            stimulus: "Pelaku UMKM di " + local + " memproduksi komoditas unggulan dengan biaya pokok Rp80.000/unit. Pengiriman langsung via ekspedisi memerlukan ongkos kirim Rp20.000/unit, sedangkan melalui agen distributor harga akhir kepada konsumen menjadi Rp115.000/unit karena mencakup margin agen dan pengiriman massal.",
-            pertanyaan: "Berdasarkan data biaya tersebut, simpulan yang paling logis mengenai peran lembaga distribusi adalah ....",
+            litnum: "Numerasi & Sains Terapan",
+            indikator: "Menganalisis perubahan suhu/energi berdasarkan data pengukuran pada " + local,
+            stimulus: "Hasil pemantauan suhu air di dua titik aliran sungai sekitar " + local + " menunjukkan suhu di bagian hulu 19°C dan di bagian hilir yang terbuka serta banyak aktivitas warga mencapai 25°C pada siang hari.",
+            pertanyaan: "Berdasarkan selisih suhu tersebut, simpulan ilmiah yang paling tepat terkait kondisi ekosistem perairan tersebut adalah ....",
             opsi: [
-              "A. Memperluas jangkauan pemasaran produk meski menambah komponen biaya hingga ke konsumen",
-              "B. Menghapus seluruh biaya transportasi sehingga harga akhir selalu lebih rendah dari biaya produksi",
-              "C. Menggantikan proses produksi sehingga pelaku usaha tidak perlu mengolah bahan baku",
-              "D. Menyamakan harga jual di seluruh wilayah tanpa memperhitungkan jarak pengiriman"
+              "A. Kenaikan suhu sebesar 6°C berpotensi memengaruhi kelarutan oksigen terlarut dan aktivitas organisme air",
+              "B. Suhu air di hilir selalu lebih rendah karena aliran air bergerak lebih lambat dari hulu",
+              "C. Perubahan suhu tidak berkaitan sama sekali dengan pertukaran kalor maupun tutupan vegetasi",
+              "D. Selisih suhu 6°C menandakan air di hilir otomatis bebas dari perubahan lingkungan"
             ],
             kunci: "A",
-            pembahasan: "Pengiriman langsung berbiaya Rp100.000/unit sedangkan via agen Rp115.000/unit (selisih Rp15.000), namun saluran distribusi memperluas jangkauan pasar.",
+            pembahasan: "Selisih suhu adalah 25°C - 19°C = 6°C. Peningkatan suhu perairan dapat menurunkan kadar oksigen terlarut dan memengaruhi organisme sensitif.",
             skor: 2,
-            kaidah: "Memenuhi kaidah materi, konstruksi (opsi homogen A-D), dan bahasa baku."
-          });
-        } else {
-          items.push({
-            no: no++,
+            kaidah: "Stimulus kuantitatif relevan dengan IPA dan satuan suhu dicantumkan jelas."
+          },
+          pgGeneral: {
             bentuk: "Pilihan Ganda",
             bloom: "C3 (Mengaplikasikan)",
             solo: "Relational",
-            litnum: useLit ? "Literasi Informasi" : "Konseptual",
-            indikator: "Menerapkan konsep " + topic + " pada fenomena di " + local,
-            stimulus: useLit ? "Pengamatan kondisi wilayah pada " + local + " menunjukkan adanya perbedaan potensi sumber daya antarwilayah serta kerentanan lingkungan saat curah hujan ekstrem meningkat." : "",
-            pertanyaan: "Langkah strategis berbasis konsep " + topic + " yang paling tepat untuk menjawab tantangan pada konteks tersebut adalah ....",
+            litnum: useLit ? "Literasi Sains" : "Konseptual",
+            indikator: "Menerapkan prinsip " + topic + " pada fenomena di " + local,
+            stimulus: useLit ? "Warga di sekitar " + local + " mengamati terjadinya erosi tanah dan penurunan resapan air ketika tutupan pohon pelindung berkurang saat musim hujan." : "",
+            pertanyaan: "Upaya berbasis prinsip IPA dan " + topic + " yang paling tepat untuk mengatasi permasalahan tersebut adalah ....",
             opsi: [
-              "A. Mengoptimalkan kerja sama saling melengkapi antarwilayah disertai mitigasi lingkungan terencana",
-              "B. Menghentikan seluruh pertukaran barang antarwilayah agar sumber daya tidak berkurang",
-              "C. Memusatkan seluruh aktivitas ekonomi pada satu titik tanpa memperhatikan daya dukung lahan",
-              "D. Menunggu bencana terjadi sebelum menyusun jalur evakuasi maupun tata ruang wilayah"
+              "A. Menanam vegetasi berakar kuat dan menjaga area resapan agar limpasan air terkendali",
+              "B. Menutup seluruh permukaan tanah dengan semen tanpa saluran drainase maupun resapan",
+              "C. Membuang limbah padat ke aliran sungai agar aliran air terhambat dan menggenang",
+              "D. Menghilangkan seluruh tanaman penutup tanah agar cahaya matahari langsung mengenai tanah"
             ],
             kunci: "A",
-            pembahasan: "Interaksi saling melengkapi (complementarity) dan mitigasi prabencana merupakan pendekatan yang berkelanjutan.",
+            pembahasan: "Vegetasi berakar kuat membantu mengikat partikel tanah dan memperlambat aliran permukaan.",
             skor: 2,
-            kaidah: "Pokok soal dirumuskan jelas tanpa petunjuk yang mengarah pada jawaban."
-          });
-        }
+            kaidah: "Pokok soal jelas, opsi homogen, dan berfokus pada penalaran ilmiah."
+          },
+          pgk: {
+            bentuk: "Pilihan Ganda Kompleks",
+            bloom: "C4 (Menganalisis)",
+            solo: "Multistructural - Relational",
+            litnum: "Literasi Sains Kritis",
+            indikator: "Mengevaluasi dua pernyataan ilmiah terkait " + topic + " pada konteks " + local,
+            stimulus: "Dalam kajian lingkungan di " + local + ", guru dan siswa membandingkan pengaruh perubahan tutupan lahan terhadap keseimbangan ekosistem dan kualitas lingkungan.",
+            pertanyaan: "Pilihlah DUA pernyataan yang paling tepat secara ilmiah terkait pengelolaan lingkungan pada konteks tersebut! (Beri tanda centang pada dua pilihan benar)",
+            opsi: [
+              "[  ] A. Menjaga tutupan tajuk dan serasah membantu mengurangi laju erosi permukaan saat hujan lebat",
+              "[  ] B. Semakin gundul lereng bukit, semakin besar kemampuan tanah menahan air hujan dalam jangka panjang",
+              "[  ] C. Pemilahan sampah organik dan anorganik membantu mengurangi pencemaran tanah dan perairan",
+              "[  ] D. Membakar sampah plastik di area terbuka merupakan cara paling aman mengolah limbah"
+            ],
+            kunci: "A dan C",
+            pembahasan: "Tutupan vegetasi/serasah menekan erosi (A) dan pemilahan sampah mengurangi pencemaran (C).",
+            skor: 4,
+            kaidah: "Jumlah pilihan benar disebutkan eksplisit (DUA pernyataan) dan pengecoh masuk akal."
+          },
+          bs: {
+            bentuk: "Benar - Salah",
+            bloom: "C4 (Mengevaluasi)",
+            solo: "Relational",
+            litnum: "Evaluasi Konsep Sains",
+            indikator: "Menguji kebenaran pernyataan konseptual pada " + topic,
+            stimulus: "Bacalah ketiga pernyataan berikut, lalu tentukan nilai kebenarannya (Benar atau Salah) berdasarkan konsep IPA!",
+            pertanyaan: "1) Energi tidak dapat diciptakan maupun dimusnahkan, tetapi dapat berubah bentuk dari satu bentuk ke bentuk lain.\n2) Massa suatu zat selalu berubah menjadi lebih ringan ketika zat tersebut mencair dalam wadah tertutup.\n3) Pencemaran udara oleh partikel halus dapat berdampak pada gangguan sistem pernapasan makhluk hidup.",
+            opsi: [
+              "Pernyataan 1: [  ] Benar   [  ] Salah",
+              "Pernyataan 2: [  ] Benar   [  ] Salah",
+              "Pernyataan 3: [  ] Benar   [  ] Salah"
+            ],
+            kunci: "1: Benar | 2: Salah | 3: Benar",
+            pembahasan: "Pada perubahan wujud dalam sistem tertutup, massa zat kekal (tidak berkurang karena mencair).",
+            skor: 6,
+            kaidah: "Menguji hukum kekekalan massa dan dampak pencemaran secara objektif."
+          },
+          isianNum: {
+            bentuk: "Uraian Singkat",
+            bloom: "C3 (Mengaplikasikan)",
+            solo: "Relational",
+            litnum: "Numerasi Pengukuran IPA",
+            indikator: "Menghitung massa jenis atau besaran fisis sederhana dari data pengukuran",
+            stimulus: "",
+            pertanyaan: "Sebuah balok logam memiliki massa 240 gram dan volume 30 cm³. Berapakah massa jenis balok logam tersebut? (Tuliskan angka dan satuannya, contoh: 8 g/cm³)",
+            opsi: [],
+            kunci: "8 g/cm³",
+            pembahasan: "Massa jenis = massa / volume = 240 g / 30 cm³ = 8 g/cm³.",
+            skor: 2,
+            kaidah: "Satu jawaban pasti dengan satuan yang jelas."
+          },
+          isianGen: {
+            bentuk: "Uraian Singkat",
+            bloom: "C2 (Memahami)",
+            solo: "Unistructural",
+            litnum: "Konsep Dasar IPA",
+            indikator: "Menyebutkan istilah kunci pada topik " + topic,
+            stimulus: "",
+            pertanyaan: "Proses pelepasan uap air oleh tumbuhan terutama melalui stomata daun disebut ............................",
+            opsi: [],
+            kunci: "Transpirasi",
+            pembahasan: "Transpirasi adalah proses hilangnya air dalam bentuk uap dari jaringan tumbuhan, terutama melalui stomata.",
+            skor: 2,
+            kaidah: "Kalimat rumpang mengarah pada satu istilah ilmiah yang tepat."
+          },
+          uraian: {
+            bentuk: "Uraian Analitis",
+            bloom: "C4 (Menganalisis)",
+            solo: "Extended Abstract",
+            litnum: useNum ? "Numerasi & Penalaran Ilmiah" : "Literasi & Penalaran Ilmiah",
+            indikator: "Menganalisis data/fenomena IPA dan merancang solusi berbasis bukti pada " + local,
+            stimulus: "Studi Kasus (" + local + "): Sebuah percobaan membandingkan dua petak lahan berukuran sama saat curah hujan 40 mm: Petak X bertanaman campuran berteras dan Petak Y gundul miring.",
+            pertanyaan: useNum
+              ? "Jika hujan 40 mm jatuh pada luas lahan 100 m² (1 mm hujan pada 1 m² setara 1 liter air), hitunglah total volume air hujan yang jatuh dan jelaskan perbedaan perilaku limpasan air pada Petak X dan Petak Y!"
+              : "Jelaskan mengapa kondisi vegetasi dan kemiringan lereng di sekitar " + local + " memengaruhi risiko longsor dan banjir, lalu rumuskan 2 langkah pencegahan berbasis sains!",
+            opsi: [],
+            kunci: useNum
+              ? "Total air = 40 x 100 = 4.000 liter. Petak X menahan/meresapkan air lebih baik berkat teras dan akar tanaman; Petak Y memicu aliran permukaan lebih cepat."
+              : "Skor 4: Menjelaskan keterkaitan lereng/vegetasi secara ilmiah (2 poin) + 2 langkah pencegahan aplikatif (2 poin).",
+            pembahasan: "Rubrik analitik menilai ketepatan perhitungan/analisis proses serta kelayakan tindakan.",
+            skor: 6,
+            kaidah: "Mendorong penalaran analitis dan pemecahan masalah nyata."
+          }
+        };
       }
 
-      for (let i = 0; i < cntPGK; i++) {
-        items.push({
-          no: no++,
+      if (s.includes("matematika")) {
+        return {
+          pgNum: {
+            bentuk: "Pilihan Ganda",
+            bloom: "C4 (Menganalisis)",
+            solo: "Relational",
+            litnum: "Numerasi & Pemodelan Matematika",
+            indikator: "Menentukan nilai optimal atau perbandingan tarif berbasis model matematika pada " + local,
+            stimulus: "Sebuah sanggar atau usaha kuliner di " + local + " menawarkan paket pesanan: Paket Hemat terdiri atas 4 porsi seharga Rp68.000, sedangkan Paket Keluarga terdiri atas 6 porsi seharga Rp96.000.",
+            pertanyaan: "Berdasarkan informasi harga tersebut, pernyataan yang paling tepat mengenai harga per porsi kedua paket adalah ....",
+            opsi: [
+              "A. Paket Keluarga lebih murah Rp1.000 per porsi dibandingkan Paket Hemat",
+              "B. Paket Hemat lebih murah Rp1.000 per porsi dibandingkan Paket Keluarga",
+              "C. Kedua paket memiliki harga per porsi yang sama persis yaitu Rp15.000",
+              "D. Paket Keluarga lebih mahal Rp2.000 per porsi dibandingkan Paket Hemat"
+            ],
+            kunci: "A",
+            pembahasan: "Harga per porsi Paket Hemat = Rp68.000 / 4 = Rp17.000; Paket Keluarga = Rp96.000 / 6 = Rp16.000. Selisihnya Rp1.000 per porsi (Paket Keluarga lebih murah).",
+            skor: 2,
+            kaidah: "Memuat perhitungan rasio/harga satuan kontekstual dengan pengecoh yang masuk akal."
+          },
+          pgGeneral: {
+            bentuk: "Pilihan Ganda",
+            bloom: "C3 (Mengaplikasikan)",
+            solo: "Relational",
+            litnum: useLit ? "Literasi Matematika" : "Prosedural",
+            indikator: "Menerapkan konsep " + topic + " untuk menyelesaikan masalah sehari-hari di " + local,
+            stimulus: useLit ? "Sebuah denah jalur pejalan kaki dan area UMKM di sekitar " + local + " digambar dengan skala 1 : 2.500." : "",
+            pertanyaan: "Jika jarak dua titik pada denah tersebut adalah 6 cm, berapakah jarak sebenarnya kedua titik tersebut? (Pilih jawaban yang paling tepat)",
+            opsi: [
+              "A. 150 meter",
+              "B. 15 meter",
+              "C. 1.500 meter",
+              "D. 15 kilometer"
+            ],
+            kunci: "A",
+            pembahasan: "Jarak sebenarnya = 6 cm x 2.500 = 15.000 cm = 150 meter.",
+            skor: 2,
+            kaidah: "Menguji konversi satuan panjang (cm ke m) secara terukur."
+          },
+          pgk: {
+            bentuk: "Pilihan Ganda Kompleks",
+            bloom: "C4 (Menganalisis)",
+            solo: "Multistructural - Relational",
+            litnum: "Penalaran Numerik",
+            indikator: "Mengevaluasi kebenaran dua pernyataan matematis terkait pola bilangan atau perbandingan",
+            stimulus: "Diketahui barisan jumlah produksi harian sebuah unit usaha di " + local + " pada hari ke-1, ke-2, ke-3, dan ke-4 berturut-turut adalah 12, 16, 20, dan 24 unit.",
+            pertanyaan: "Pilihlah DUA pernyataan yang benar berdasarkan pola barisan tersebut! (Beri tanda centang pada dua pilihan benar)",
+            opsi: [
+              "[  ] A. Barisan tersebut merupakan barisan aritmetika dengan beda tetap sebesar 4",
+              "[  ] B. Jumlah produksi pada hari ke-5 jika polanya tetap adalah 28 unit",
+              "[  ] C. Barisan tersebut merupakan barisan geometri dengan rasio tetap sebesar 4",
+              "[  ] D. Jumlah produksi pada hari ke-5 jika polanya tetap adalah 32 unit"
+            ],
+            kunci: "A dan B",
+            pembahasan: "Selisih tiap suku berurutan adalah +4 (barisan aritmetika, b = 4), sehingga suku ke-5 adalah 24 + 4 = 28.",
+            skor: 4,
+            kaidah: "Menyatakan jumlah jawaban benar secara jelas (DUA pernyataan)."
+          },
+          bs: {
+            bentuk: "Benar - Salah",
+            bloom: "C4 (Mengevaluasi)",
+            solo: "Relational",
+            litnum: "Evaluasi Penalaran Matematika",
+            indikator: "Menguji ketepatan pernyataan matematis pada topik " + topic,
+            stimulus: "Tentukan nilai kebenaran (Benar atau Salah) dari setiap pernyataan matematika berikut!",
+            pertanyaan: "1) Jika suatu nilai diskon 20% diberikan pada barang seharga Rp50.000, maka besar potongannya adalah Rp10.000.\n2) Dalam perbandingan berbalik nilai, jika salah satu besaran menjadi dua kali lipat maka besaran pasangannya juga selalu menjadi dua kali lipat.\n3) Luas persegi panjang dengan panjang 12 cm dan lebar 5 cm adalah 60 cm².",
+            opsi: [
+              "Pernyataan 1: [  ] Benar   [  ] Salah",
+              "Pernyataan 2: [  ] Benar   [  ] Salah",
+              "Pernyataan 3: [  ] Benar   [  ] Salah"
+            ],
+            kunci: "1: Benar | 2: Salah | 3: Benar",
+            pembahasan: "Pada perbandingan berbalik nilai, jika satu besaran dikali 2 maka besaran pasangannya dibagi 2 (bukan dikali 2).",
+            skor: 6,
+            kaidah: "Menguji pemahaman persentase, perbandingan berbalik nilai, dan luas bangun datar."
+          },
+          isianNum: {
+            bentuk: "Uraian Singkat",
+            bloom: "C3 (Mengaplikasikan)",
+            solo: "Relational",
+            litnum: "Numerasi Operasi Hitung",
+            indikator: "Menyelesaikan operasi hitung bilangan bulat/pecahan kontekstual",
+            stimulus: "",
+            pertanyaan: "Seorang pedagang memiliki 3,5 kg gula pasir dan membeli lagi 1,75 kg. Kemudian gula tersebut dikemas ke dalam kantong masing-masing seberat 0,25 kg. Berapa kantong yang dihasilkan?",
+            opsi: [],
+            kunci: "21 kantong",
+            pembahasan: "Total gula = 3,5 + 1,75 = 5,25 kg. Banyak kantong = 5,25 / 0,25 = 21 kantong.",
+            skor: 2,
+            kaidah: "Jawaban tunggal dan dapat diverifikasi secara pasti."
+          },
+          isianGen: {
+            bentuk: "Uraian Singkat",
+            bloom: "C2 (Memahami)",
+            solo: "Unistructural",
+            litnum: "Terminologi Matematika",
+            indikator: "Mengidentifikasi istilah/konsep dasar matematika pada " + topic,
+            stimulus: "",
+            pertanyaan: "Nilai tengah dari sekumpulan data yang telah diurutkan dari terkecil hingga terbesar disebut ............................",
+            opsi: [],
+            kunci: "Median",
+            pembahasan: "Median adalah ukuran pemusatan data yang letaknya tepat di tengah setelah data diurutkan.",
+            skor: 2,
+            kaidah: "Rumusan singkat dan mengarah pada istilah baku."
+          },
+          uraian: {
+            bentuk: "Uraian Analitis",
+            bloom: "C4 (Menganalisis)",
+            solo: "Extended Abstract",
+            litnum: "Numerasi & Argumentasi Matematis",
+            indikator: "Merancang model perhitungan dan membandingkan alternatif keputusan secara matematis pada " + local,
+            stimulus: "Studi Kasus (" + local + "): Sebuah kelompok siswa membuat 80 kotak camilan untuk kegiatan bazar. Modal bahan Rp320.000 dan kemasan Rp80.000.",
+            pertanyaan: "Hitunglah total modal dan modal per kotak! Jika dijual Rp7.500 per kotak dan terjual 70 kotak, berapa keuntungan atau kerugian bersih yang diperoleh? Tunjukkan langkah perhitungannya!",
+            opsi: [],
+            kunci: "Total modal = Rp400.000 (Rp5.000/kotak). Pendapatan 70 kotak = 70 x Rp7.500 = Rp525.000. Keuntungan bersih = Rp525.000 - Rp400.000 = Rp125.000.",
+            pembahasan: "Skor penuh diberikan jika langkah penjumlahan modal, perkalian penjualan, dan pengurangan selisih benar.",
+            skor: 6,
+            kaidah: "Menuntut langkah penyelesaian runtut dan interpretasi hasil."
+          }
+        };
+      }
+
+      if (s.includes("bahasa indonesia")) {
+        return {
+          pgNum: {
+            bentuk: "Pilihan Ganda",
+            bloom: "C4 (Menganalisis)",
+            solo: "Relational",
+            litnum: "Literasi Membaca & Data Teks",
+            indikator: "Menyimpulkan informasi utama berdasarkan data dalam teks laporan pada konteks " + local,
+            stimulus: "Dalam laporan kegiatan literasi dan ekonomi kreatif di " + local + ", tercatat 45 siswa mengikuti lokakarya menulis feature daerah, 30 siswa mengikuti pelatihan fotografi, dan 15 siswa mengikuti keduanya dari total 60 peserta unik.",
+            pertanyaan: "Simpulan isi laporan yang paling tepat berdasarkan data tersebut adalah ....",
+            opsi: [
+              "A. Sebagian besar peserta terlibat aktif dan terdapat irisan minat antara menulis feature dan fotografi",
+              "B. Seluruh 60 peserta hanya mengikuti satu jenis kegiatan tanpa ada peserta yang mengikuti keduanya",
+              "C. Jumlah peserta fotografi lebih banyak daripada jumlah peserta menulis feature secara keseluruhan",
+              "D. Tidak ada peserta yang mengikuti kegiatan menulis feature dalam laporan tersebut"
+            ],
+            kunci: "A",
+            pembahasan: "Jumlah peserta unik adalah 60 orang, sedangkan jumlah keikutsertaan (45 + 30 = 75) melebihi 60 karena 15 siswa mengikuti dua kegiatan.",
+            skor: 2,
+            kaidah: "Memadukan literasi teks informasi dengan ketelitian angka pada teks."
+          },
+          pgGeneral: {
+            bentuk: "Pilihan Ganda",
+            bloom: "C3 (Mengaplikasikan)",
+            solo: "Relational",
+            litnum: useLit ? "Literasi Teks & Kebahasaan" : "Kebahasaan",
+            indikator: "Menerapkan kaidah kebahasaan atau struktur teks pada topik " + topic,
+            stimulus: useLit ? "Kutipan paragraf: 'Warga di sekitar " + local + " bergotong royong membersihkan saluran irigasi menjelang musim hujan. Langkah ini dilakukan agar aliran air tetap lancar dan lahan pertanian tidak tergenang.'" : "",
+            pertanyaan: "Fungsi kalimat kedua pada kutipan teks tersebut adalah ....",
+            opsi: [
+              "A. Menyatakan tujuan dari tindakan yang dijelaskan pada kalimat sebelumnya",
+              "B. Menentang pendapat yang disampaikan pada kalimat pertama",
+              "C. Memberikan definisi kamus atas kata 'irigasi'",
+              "D. Mengakhiri cerita fiksi dengan konflik baru"
+            ],
+            kunci: "A",
+            pembahasan: "Konjungsi/ungkapan 'agar aliran air tetap lancar...' menunjukkan tujuan dari aksi gotong royong.",
+            skor: 2,
+            kaidah: "Pertanyaan langsung menguji pemahaman kohesi/hubungan antarkalimat."
+          },
+          pgk: {
+            bentuk: "Pilihan Ganda Kompleks",
+            bloom: "C4 (Menganalisis)",
+            solo: "Multistructural - Relational",
+            litnum: "Literasi Kritis Teks",
+            indikator: "Mengidentifikasi dua ciri teks informatif/argumentatif yang efektif terkait " + topic,
+            stimulus: "Sebuah artikel pendek membahas upaya pelestarian budaya dan lingkungan di " + local + " agar mudah dipahami pembaca remaja.",
+            pertanyaan: "Pilihlah DUA ciri penyajian tulisan yang paling mendukung keterbacaan dan kredibilitas artikel tersebut! (Beri tanda centang pada dua pilihan benar)",
+            opsi: [
+              "[  ] A. Menggunakan kosakata baku yang jelas serta fakta pendukung yang dapat diverifikasi",
+              "[  ] B. Menyusun gagasan secara runtut antarkalimat dan antarparagraf",
+              "[  ] C. Mengisi seluruh kalimat dengan istilah asing tanpa penjelasan makna",
+              "[  ] D. Mengabaikan tanda baca agar pembaca menafsirkan sendiri batas kalimat"
+            ],
+            kunci: "A dan B",
+            pembahasan: "Ketepatan diksi/fakta (A) dan keruntutan gagasan/koherensi (B) merupakan ciri teks yang efektif.",
+            skor: 4,
+            kaidah: "Pilihan jelas, terukur, dan jumlah jawaban benar dinyatakan eksplisit."
+          },
+          bs: {
+            bentuk: "Benar - Salah",
+            bloom: "C4 (Mengevaluasi)",
+            solo: "Relational",
+            litnum: "Evaluasi Kaedah Bahasa",
+            indikator: "Mengevaluasi ketepatan ejaan dan penggunaan kata baku",
+            stimulus: "Tentukan nilai kebenaran (Benar atau Salah) untuk setiap pernyataan berikut!",
+            pertanyaan: "1) Kata baku yang tepat sesuai KBBI adalah 'analisis', bukan 'analisa'.\n2) Tanda titik koma (;) selalu digunakan di akhir setiap kalimat berita tunggal.\n3) Kalimat efektif menghindari pemborosan kata yang tidak diperlukan seperti 'saling bantu-membantu' dalam konteks yang sudah jelas.",
+            opsi: [
+              "Pernyataan 1: [  ] Benar   [  ] Salah",
+              "Pernyataan 2: [  ] Benar   [  ] Salah",
+              "Pernyataan 3: [  ] Benar   [  ] Salah"
+            ],
+            kunci: "1: Benar | 2: Salah | 3: Benar",
+            pembahasan: "Kalimat berita tunggal diakhiri tanda titik (.), sedangkan 'saling bantu-membantu' mengandung pleonasme.",
+            skor: 6,
+            kaidah: "Menguji kaidah bahasa Indonesia yang relevan bagi guru dan siswa."
+          },
+          isianNum: {
+            bentuk: "Uraian Singkat",
+            bloom: "C3 (Mengaplikasikan)",
+            solo: "Relational",
+            litnum: "Literasi & Ringkasan Kuantitatif",
+            indikator: "Menentukan jumlah/porsi unsur teks berdasarkan informasi numerik singkat",
+            stimulus: "",
+            pertanyaan: "Sebuah teks eksplanasi terdiri atas 3 paragraf: paragraf 1 (pembukaan), paragraf 2 (deretan penjelas), dan paragraf 3 (penutup). Jika setiap paragraf memuat minimal 4 kalimat, berapa jumlah kalimat minimal pada teks tersebut?",
+            opsi: [],
+            kunci: "12 kalimat",
+            pembahasan: "3 paragraf x 4 kalimat minimal = 12 kalimat.",
+            skor: 2,
+            kaidah: "Pertanyaan jelas dengan jawaban numerik tunggal."
+          },
+          isianGen: {
+            bentuk: "Uraian Singkat",
+            bloom: "C2 (Memahami)",
+            solo: "Unistructural",
+            litnum: "Konsep Teks",
+            indikator: "Menyebutkan istilah kebahasaan/kesastraan pada " + topic,
+            stimulus: "",
+            pertanyaan: "Gagasan utama yang menjadi dasar pengembangan sebuah paragraf disebut ............................",
+            opsi: [],
+            kunci: "Ide pokok",
+            pembahasan: "Ide pokok (gagasan utama) adalah inti informasi yang disampaikan dalam suatu paragraf.",
+            skor: 2,
+            kaidah: "Satu jawaban pasti dan jelas."
+          },
+          uraian: {
+            bentuk: "Uraian Analitis",
+            bloom: "C4 (Menganalisis)",
+            solo: "Extended Abstract",
+            litnum: "Menulis Analitis & Argumentatif",
+            indikator: "Menyusun tanggapan atau paragraf argumentatif berbasis fakta lokal pada " + local,
+            stimulus: "Studi Kasus (" + local + "): Sekolah mengajak siswa membuat majalah dinding atau buletin digital tentang potensi budaya dan kepedulian lingkungan di " + local + ".",
+            pertanyaan: "Tulislah satu paragraf argumentatif (4–5 kalimat) yang meyakinkan pembaca tentang pentingnya mengangkat kisah lokal daerah secara santun dan faktual!",
+            opsi: [],
+            kunci: "Skor 4: Memuat tesis/pendapat jelas, alasan logis/faktual, kalimat efektif, dan ejaan yang terjaga.",
+            pembahasan: "Rubrik menilai kejelasan argumen, dukungan alasan, dan ketepatan bahasa tulis.",
+            skor: 6,
+            kaidah: "Melatih keterampilan menulis argumentatif secara terarah."
+          }
+        };
+      }
+
+      if (s.includes("pancasila")) {
+        return {
+          pgNum: {
+            bentuk: "Pilihan Ganda",
+            bloom: "C4 (Menganalisis)",
+            solo: "Relational",
+            litnum: "Literasi Kewargaan & Data",
+            indikator: "Menganalisis penerapan nilai musyawarah/gotong royong berdasarkan situasi di " + local,
+            stimulus: "Dalam rapat warga dan perwakilan pemuda di " + local + ", terdapat 3 usulan jadwal kerja bakti lingkungan: Minggu pagi (24 suara), Sabtu sore (12 suara), dan Minggu sore (4 suara). Semua peserta sepakat menerima keputusan bersama.",
+            pertanyaan: "Sikap yang mencerminkan nilai musyawarah untuk mufakat pada kasus tersebut adalah ....",
+            opsi: [
+              "A. Menetapkan pilihan dengan dukungan terbanyak secara terbuka dan menghormati kesepakatan bersama",
+              "B. Membatalkan seluruh hasil rapat karena tidak semua orang memilih opsi yang sama",
+              "C. Memaksakan pilihan minoritas tanpa melalui diskusi maupun pertimbangan bersama",
+              "D. Mengabaikan pendapat warga lain yang berbeda pandangan sejak awal pertemuan"
+            ],
+            kunci: "A",
+            pembahasan: "Musyawarah mufakat mengutamakan dialog terbuka dan penghormatan terhadap keputusan bersama.",
+            skor: 2,
+            kaidah: "Konteks sosial konkret dan selaras dengan nilai Pendidikan Pancasila."
+          },
+          pgGeneral: {
+            bentuk: "Pilihan Ganda",
+            bloom: "C3 (Mengaplikasikan)",
+            solo: "Relational",
+            litnum: useLit ? "Literasi Kewargaan" : "Konseptual",
+            indikator: "Menerapkan nilai " + topic + " dalam kehidupan sehari-hari",
+            stimulus: useLit ? "Di lingkungan sekolah dan sekitar " + local + ", peserta didik berasal dari latar belakang keluarga, kebiasaan, dan kemampuan yang beragam." : "",
+            pertanyaan: "Perilaku yang paling mencerminkan sikap saling menghargai dalam keberagaman adalah ....",
+            opsi: [
+              "A. Memberi kesempatan berpendapat secara setara dan tidak merendahkan perbedaan",
+              "B. Hanya mau bekerja kelompok dengan teman yang memiliki latar belakang sama persis",
+              "C. Menertawakan logat bahasa daerah teman saat berdiskusi di kelas",
+              "D. Menutup diri dari kegiatan bersama yang melibatkan warga sekitar"
+            ],
+            kunci: "A",
+            pembahasan: "Sikap inklusif dan menghargai kesetaraan memperkuat persatuan dalam keberagaman.",
+            skor: 2,
+            kaidah: "Rumusan kalimat jelas, positif, dan tidak menggurui."
+          },
+          pgk: {
+            bentuk: "Pilihan Ganda Kompleks",
+            bloom: "C4 (Menganalisis)",
+            solo: "Multistructural - Relational",
+            litnum: "Penalaran Kewargaan",
+            indikator: "Mengevaluasi dua bentuk partisipasi aktif warga negara terkait " + topic,
+            stimulus: "Dalam menjaga ketertiban, kebersihan, dan kerukunan di lingkungan " + local + ", peran aktif warga sangat menentukan.",
+            pertanyaan: "Pilihlah DUA contoh partisipasi warga yang konstruktif! (Beri tanda centang pada dua pilihan benar)",
+            opsi: [
+              "[  ] A. Menaati aturan bersama dan ikut menjaga fasilitas umum agar tetap terawat",
+              "[  ] B. Menyampaikan usulan perbaikan fasilitas secara santun melalui jalur yang sesuai",
+              "[  ] C. Mengabaikan tata tertib bersama ketika tidak ada petugas yang mengawasi",
+              "[  ] D. Menyebarkan informasi yang belum dipastikan kebenarannya sehingga memicu konflik"
+            ],
+            kunci: "A dan B",
+            pembahasan: "Ketaatan pada aturan bersama dan penyampaian aspirasi secara santun merupakan bentuk partisipasi warga yang sehat.",
+            skor: 4,
+            kaidah: "Jumlah jawaban benar dinyatakan tegas (DUA contoh)."
+          },
+          bs: {
+            bentuk: "Benar - Salah",
+            bloom: "C4 (Mengevaluasi)",
+            solo: "Relational",
+            litnum: "Evaluasi Nilai Kebangsaan",
+            indikator: "Menguji ketepatan pernyataan tentang hak, kewajiban, dan nilai Pancasila",
+            stimulus: "Tentukan nilai kebenaran (Benar atau Salah) dari setiap pernyataan berikut!",
+            pertanyaan: "1) Hak dan kewajiban warga negara bersifat seimbang sehingga pelaksanaan hak perlu disertai pemenuhan kewajiban.\n2) Perbedaan pendapat dalam diskusi selalu berarti permusuhan yang harus dihindari dengan membungkam peserta.\n3) Gotong royong memperkuat solidaritas sosial dan kepedulian terhadap kepentingan bersama.",
+            opsi: [
+              "Pernyataan 1: [  ] Benar   [  ] Salah",
+              "Pernyataan 2: [  ] Benar   [  ] Salah",
+              "Pernyataan 3: [  ] Benar   [  ] Salah"
+            ],
+            kunci: "1: Benar | 2: Salah | 3: Benar",
+            pembahasan: "Perbedaan pendapat adalah hal wajar dalam diskusi sehat selama disampaikan dengan saling menghormati.",
+            skor: 6,
+            kaidah: "Menguji keseimbangan hak-kewajiban dan budaya diskusi sehat."
+          },
+          isianNum: {
+            bentuk: "Uraian Singkat",
+            bloom: "C3 (Mengaplikasikan)",
+            solo: "Relational",
+            litnum: "Numerasi & Proporsi Kesepakatan",
+            indikator: "Menghitung persentase atau selisih suara dalam simulasi musyawarah",
+            stimulus: "",
+            pertanyaan: "Dalam simulasi pemungutan suara kelas berjumlah 40 siswa, sebanyak 30 siswa menyetujui jadwal piket baru. Berapa persen siswa yang menyetujui jadwal tersebut?",
+            opsi: [],
+            kunci: "75%",
+            pembahasan: "(30 / 40) x 100% = 75%.",
+            skor: 2,
+            kaidah: "Pertanyaan sederhana dengan hasil persentase pasti."
+          },
+          isianGen: {
+            bentuk: "Uraian Singkat",
+            bloom: "C2 (Memahami)",
+            solo: "Unistructural",
+            litnum: "Konsep Dasar Kewargaan",
+            indikator: "Menyebutkan istilah kunci pada topik " + topic,
+            stimulus: "",
+            pertanyaan: "Kesepakatan bersama yang dicapai melalui perundingan secara mufakat dalam musyawarah disebut ............................",
+            opsi: [],
+            kunci: "Mufakat",
+            pembahasan: "Mufakat adalah kebulatan pendapat atau kesepakatan bersama hasil musyawarah.",
+            skor: 2,
+            kaidah: "Satu jawaban kunci yang jelas."
+          },
+          uraian: {
+            bentuk: "Uraian Analitis",
+            bloom: "C4 (Menganalisis)",
+            solo: "Extended Abstract",
+            litnum: "Analisis Kasus Kewargaan",
+            indikator: "Menganalisis masalah sosial dan merumuskan solusi berbasis nilai Pancasila di " + local,
+            stimulus: "Studi Kasus (" + local + "): Muncul perbedaan kebiasaan membuang sampah dan menjaga kebersihan lingkungan antara beberapa kelompok warga.",
+            pertanyaan: "Uraikan bagaimana penerapan nilai persatuan dan keadilan sosial dapat membantu menyelesaikan persoalan tersebut, lalu tuliskan 2 langkah konkret yang bisa dilakukan pelajar!",
+            opsi: [],
+            kunci: "Skor 4: Mengaitkan nilai persatuan & keadilan secara tepat (2 poin) + 2 langkah konkret pelajar yang realistis (2 poin).",
+            pembahasan: "Rubrik menilai ketepatan analisis nilai dan kelayakan aksi nyata pelajar.",
+            skor: 6,
+            kaidah: "Mendorong refleksi nilai ke dalam tindakan nyata."
+          }
+        };
+      }
+
+      if (s.includes("inggris")) {
+        return {
+          pgNum: {
+            bentuk: "Pilihan Ganda",
+            bloom: "C4 (Menganalisis)",
+            solo: "Relational",
+            litnum: "Reading & Data Comprehension",
+            indikator: "Analyzing schedule or numerical details in a short English text about " + local,
+            stimulus: "Text: 'Students from " + local + " joined a 3-day eco-camp. Day 1 had 24 participants, Day 2 had 30 participants, and Day 3 had 36 participants focusing on tree planting and clean water.'",
+            pertanyaan: "What can be inferred from the participant numbers across the three days?",
+            opsi: [
+              "A. Participation increased steadily by 6 students each day from Day 1 to Day 3",
+              "B. Participation decreased every day until reaching zero on Day 3",
+              "C. All three days had the exact same number of participants",
+              "D. Day 1 had more participants than Day 3"
+            ],
+            kunci: "A",
+            pembahasan: "24 -> 30 -> 36 shows a consistent increase of 6 participants each day.",
+            skor: 2,
+            kaidah: "Combines reading comprehension with simple numerical pattern interpretation."
+          },
+          pgGeneral: {
+            bentuk: "Pilihan Ganda",
+            bloom: "C3 (Mengaplikasikan)",
+            solo: "Relational",
+            litnum: useLit ? "Reading Comprehension" : "Language Use",
+            indikator: "Applying comprehension/language skills on " + topic,
+            stimulus: useLit ? "Notice: 'Please keep the park clean and separate organic waste from plastic bottles before leaving the area around " + local + ".'" : "",
+            pertanyaan: "What is the main purpose of the notice above?",
+            opsi: [
+              "A. To remind visitors to maintain cleanliness and sort waste properly",
+              "B. To advertise a ticket discount for a concert",
+              "C. To forbid visitors from walking in the park",
+              "D. To announce a change of school principal"
+            ],
+            kunci: "A",
+            pembahasan: "The notice instructs visitors to keep the area clean and separate types of waste.",
+            skor: 2,
+            kaidah: "Clear purpose question with plausible distractors."
+          },
+          pgk: {
+            bentuk: "Pilihan Ganda Kompleks",
+            bloom: "C4 (Menganalisis)",
+            solo: "Multistructural - Relational",
+            litnum: "Critical Reading",
+            indikator: "Identifying two accurate statements based on a short descriptive/procedural passage",
+            stimulus: "A school project in " + local + " encourages students to write short English reflections about protecting local rivers and reducing single-use plastics.",
+            pertanyaan: "Choose TWO statements that best support the goal of the project! (Tick TWO correct options)",
+            opsi: [
+              "[  ] A. Bringing a reusable tumbler helps reduce plastic bottle waste at school",
+              "[  ] B. Throwing plastic wrappers into the river keeps water clean for fish",
+              "[  ] C. Sharing practical tips on saving water helps raise community awareness",
+              "[  ] D. Ignoring waste bins makes classrooms cleaner automatically"
+            ],
+            kunci: "A and C",
+            pembahasan: "Using a reusable tumbler (A) and sharing water-saving tips (C) align with environmental protection.",
+            skor: 4,
+            kaidah: "Explicitly states TWO correct options."
+          },
+          bs: {
+            bentuk: "Benar - Salah",
+            bloom: "C4 (Mengevaluasi)",
+            solo: "Relational",
+            litnum: "Statement Evaluation",
+            indikator: "Evaluating true/false statements on grammar and meaning",
+            stimulus: "Read each statement carefully and decide whether it is True (Benar) or False (Salah)!",
+            pertanyaan: "1) The pronoun 'I' is always capitalized in standard English writing.\n2) In the sentence 'She go to school every morning', the verb 'go' matches a singular third-person subject in simple present tense.\n3) Imperative sentences are commonly used to give instructions or polite reminders.",
+            opsi: [
+              "Pernyataan 1: [  ] Benar   [  ] Salah",
+              "Pernyataan 2: [  ] Benar   [  ] Salah",
+              "Pernyataan 3: [  ] Benar   [  ] Salah"
+            ],
+            kunci: "1: Benar | 2: Salah | 3: Benar",
+            pembahasan: "For third-person singular 'She' in simple present tense, the verb takes '-es' ('goes'), not 'go'.",
+            skor: 6,
+            kaidah: "Tests basic English grammar rules clearly."
+          },
+          isianNum: {
+            bentuk: "Uraian Singkat",
+            bloom: "C3 (Mengaplikasikan)",
+            solo: "Relational",
+            litnum: "Numeracy in English Context",
+            indikator: "Calculating a simple quantity from an English word problem",
+            stimulus: "",
+            pertanyaan: "Rina buys 2 notebooks at Rp6.000 each and 1 ruler at Rp4.000. How much money does she spend in total? (Write the amount in Rupiah, e.g., Rp16.000)",
+            opsi: [],
+            kunci: "Rp16.000",
+            pembahasan: "(2 x Rp6.000) + Rp4.000 = Rp12.000 + Rp4.000 = Rp16.000.",
+            skor: 2,
+            kaidah: "Clear numerical answer in context."
+          },
+          isianGen: {
+            bentuk: "Uraian Singkat",
+            bloom: "C2 (Memahami)",
+            solo: "Unistructural",
+            litnum: "Vocabulary / Text Feature",
+            indikator: "Identifying a key term related to " + topic,
+            stimulus: "",
+            pertanyaan: "A short message or sign that gives information, warning, or instruction to the public is called a ............................",
+            opsi: [],
+            kunci: "Notice",
+            pembahasan: "A notice is a short text or sign used to give information or instructions.",
+            skor: 2,
+            kaidah: "Single, exact vocabulary answer."
+          },
+          uraian: {
+            bentuk: "Uraian Analitis",
+            bloom: "C4 (Menganalisis)",
+            solo: "Extended Abstract",
+            litnum: "Written Communication & Reasoning",
+            indikator: "Writing a short analytical/persuasive response in English about " + local,
+            stimulus: "Context (" + local + "): Your school wants to promote eco-friendly habits among students.",
+            pertanyaan: "Write 2–3 sentences in English explaining why students should reduce plastic waste and how they can start at school.",
+            opsi: [],
+            kunci: "Skor 4: Clear reason to reduce plastic waste + realistic school action in understandable English.",
+            pembahasan: "Rubric assesses communicative clarity, relevance to prompt, and grammatical coherence.",
+            skor: 6,
+            kaidah: "Encourages meaningful written expression in English."
+          }
+        };
+      }
+
+      if (s.includes("informatika") || s.includes("koding") || s.includes("ka")) {
+        return {
+          pgNum: {
+            bentuk: "Pilihan Ganda",
+            bloom: "C4 (Menganalisis)",
+            solo: "Relational",
+            litnum: "Berpikir Komputasional & Numerasi",
+            indikator: "Menganalisis efisiensi langkah algoritma/proses berdasarkan data waktu atau jumlah operasi",
+            stimulus: "Sebuah program memeriksa daftar 100 data secara berurutan (rata-rata 50 langkah) atau menggunakan pencarian terstruktur yang membagi data menjadi dua bagian (maksimal sekitar 7 langkah untuk 100 data).",
+            pertanyaan: "Keunggulan utama pendekatan yang membagi ruang pencarian secara terstruktur dibandingkan pengecekan satu per satu secara acak adalah ....",
+            opsi: [
+              "A. Mengurangi jumlah langkah pemrosesan secara signifikan pada kumpulan data yang lebih besar",
+              "B. Menghilangkan kebutuhan terhadap aturan atau logika kondisi pada program",
+              "C. Membuat perangkat keras selalu bekerja tanpa konsumsi energi listrik",
+              "D. Menjamin data yang belum tersimpan sama sekali dapat ditemukan secara ajaib"
+            ],
+            kunci: "A",
+            pembahasan: "Strategi pembagian ruang pencarian (seperti binary search pada data terurut) menekan jumlah langkah dibanding pencarian linear.",
+            skor: 2,
+            kaidah: "Membandingkan efisiensi langkah komputasional secara logis dan akurat."
+          },
+          pgGeneral: {
+            bentuk: "Pilihan Ganda",
+            bloom: "C3 (Mengaplikasikan)",
+            solo: "Relational",
+            litnum: useLit ? "Literasi Digital & AI" : "Komputasional",
+            indikator: "Menerapkan prinsip " + topic + " secara aman dan bertanggung jawab di " + local,
+            stimulus: useLit ? "Siswa di " + local + " menggunakan aplikasi kecerdasan artifisial (AI) untuk membantu merangkum materi pelajaran dan membuat ide poster kegiatan sekolah." : "",
+            pertanyaan: "Sikap yang paling tepat saat memanfaatkan hasil keluaran AI untuk tugas sekolah adalah ....",
+            opsi: [
+              "A. Memverifikasi kebenaran fakta keluaran AI dengan sumber terpercaya dan menyesuaikannya secara kritis",
+              "B. Menyalin mentah seluruh jawaban AI tanpa memeriksa kemungkinan kekeliruan fakta (halusinasi)",
+              "C. Memasukkan data pribadi sensitif orang lain ke layanan publik yang tidak aman",
+              "D. Mengklaim seluruh karya orang lain sebagai hasil pemikiran sendiri"
+            ],
+            kunci: "A",
+            pembahasan: "Keluaran AI dapat mengandung kekeliruan atau bias, sehingga verifikasi fakta dan etika digital sangat penting.",
+            skor: 2,
+            kaidah: "Relevan dengan literasi Koding & KA serta etika penggunaan AI."
+          },
+          pgk: {
+            bentuk: "Pilihan Ganda Kompleks",
+            bloom: "C4 (Menganalisis)",
+            solo: "Multistructural - Relational",
+            litnum: "Literasi Kritis Digital",
+            indikator: "Mengevaluasi dua praktik baik dalam pemrograman, data, atau kecerdasan artifisial",
+            stimulus: "Dalam menyusun proyek sederhana atau prompt AI terkait topik " + topic + ", kejelasan instruksi dan kualitas data sangat menentukan hasil.",
+            pertanyaan: "Pilihlah DUA pernyataan yang tepat terkait penyusunan instruksi/algoritma dan kualitas data! (Beri tanda centang pada dua pilihan benar)",
+            opsi: [
+              "[  ] A. Instruksi yang jelas, spesifik, dan memiliki kondisi berhenti membantu mencegah perulangan tak berujung",
+              "[  ] B. Data latih atau input yang bias dapat menghasilkan keluaran yang kurang adil atau kurang akurat",
+              "[  ] C. Semakin ambigu sebuah perintah, semakin pasti sistem menghasilkan jawaban yang sama persis",
+              "[  ] D. Kata sandi akun sebaiknya menggunakan informasi mudah ditebak seperti '123456' untuk semua layanan"
+            ],
+            kunci: "A dan B",
+            pembahasan: "Kondisi terminasi mencegah infinite loop (A) dan data yang bias memengaruhi kualitas keluaran (B).",
+            skor: 4,
+            kaidah: "Menyatakan dua pilihan benar secara jelas."
+          },
+          bs: {
+            bentuk: "Benar - Salah",
+            bloom: "C4 (Mengevaluasi)",
+            solo: "Relational",
+            litnum: "Evaluasi Konsep Informatika & AI",
+            indikator: "Menguji ketepatan konsep dasar algoritma, keamanan data, dan AI",
+            stimulus: "Tentukan nilai kebenaran (Benar atau Salah) dari setiap pernyataan berikut!",
+            pertanyaan: "1) Dekomposisi adalah memecah masalah besar yang kompleks menjadi bagian-bagian kecil yang lebih mudah dikelola.\n2) Kecerdasan artifisial (AI) selalu memiliki kesadaran diri dan perasaan seperti manusia.\n3) Autentikasi dua faktor (2FA) menambah lapisan keamanan pada akun digital.",
+            opsi: [
+              "Pernyataan 1: [  ] Benar   [  ] Salah",
+              "Pernyataan 2: [  ] Benar   [  ] Salah",
+              "Pernyataan 3: [  ] Benar   [  ] Salah"
+            ],
+            kunci: "1: Benar | 2: Salah | 3: Benar",
+            pembahasan: "AI bekerja berdasarkan pola data, model statistik, dan algoritma—bukan kesadaran atau perasaan manusia.",
+            skor: 6,
+            kaidah: "Meluruskan miskonsepsi umum tentang AI sekaligus menguji dekomposisi dan keamanan digital."
+          },
+          isianNum: {
+            bentuk: "Uraian Singkat",
+            bloom: "C3 (Mengaplikasikan)",
+            solo: "Relational",
+            litnum: "Numerasi & Representasi Data",
+            indikator: "Menghitung kapasitas/ukuran data atau jumlah iterasi sederhana",
+            stimulus: "",
+            pertanyaan: "Sebuah perulangan (loop) berjalan mulai dari i = 1 sampai i = 6 dengan kenaikan i = i + 1 pada setiap putaran. Berapa kali blok di dalam perulangan tersebut dijalankan?",
+            opsi: [],
+            kunci: "6 kali",
+            pembahasan: "Nilai i yang diproses adalah 1, 2, 3, 4, 5, dan 6, sehingga berjalan sebanyak 6 kali.",
+            skor: 2,
+            kaidah: "Pertanyaan logika pemrograman dasar dengan jawaban tunggal."
+          },
+          isianGen: {
+            bentuk: "Uraian Singkat",
+            bloom: "C2 (Memahami)",
+            solo: "Unistructural",
+            litnum: "Konsep Dasar Informatika",
+            indikator: "Menyebutkan istilah kunci pada topik " + topic,
+            stimulus: "",
+            pertanyaan: "Urutan langkah-langkah logis dan sistematis yang disusun untuk menyelesaikan suatu masalah disebut ............................",
+            opsi: [],
+            kunci: "Algoritma",
+            pembahasan: "Algoritma adalah urutan langkah logis dan terstruktur untuk menyelesaikan masalah atau menjalankan tugas.",
+            skor: 2,
+            kaidah: "Satu istilah baku yang jelas."
+          },
+          uraian: {
+            bentuk: "Uraian Analitis",
+            bloom: "C4 (Menganalisis)",
+            solo: "Extended Abstract",
+            litnum: "Dekomposisi & Perancangan Solusi",
+            indikator: "Merancang alur penyelesaian masalah berbasis berpikir komputasional pada " + local,
+            stimulus: "Studi Kasus (" + local + "): Tim siswa ingin membuat sistem pencatatan dan pemantauan kebersihan atau distribusi produk lokal agar lebih rapi dan mudah direkap.",
+            pertanyaan: "Uraikan langkah dekomposisi masalah menjadi minimal 3 komponen/modul utama, lalu jelaskan bagaimana alur input-proses-output bekerja pada sistem tersebut!",
+            opsi: [],
+            kunci: "Skor 4: Memuat >=3 bagian dekomposisi yang relevan (2 poin) + penjelasan alur input-proses-output yang runtut (2 poin).",
+            pembahasan: "Rubrik menilai kemampuan dekomposisi dan pemahaman siklus input-proses-output.",
+            skor: 6,
+            kaidah: "Menilai kemampuan berpikir komputasional terstruktur."
+          }
+        };
+      }
+
+      // Default / IPS & mata pelajaran umum lainnya
+      return {
+        pgNum: {
+          bentuk: "Pilihan Ganda",
+          bloom: "C4 (Menganalisis)",
+          solo: "Relational",
+          litnum: "Numerasi & Literasi Finansial",
+          indikator: "Menganalisis efisiensi biaya distribusi pada konteks " + local,
+          stimulus: "Pelaku UMKM di " + local + " memproduksi komoditas unggulan dengan biaya pokok Rp80.000/unit. Pengiriman langsung via ekspedisi memerlukan ongkos kirim Rp20.000/unit, sedangkan melalui agen distributor harga akhir kepada konsumen menjadi Rp115.000/unit karena mencakup margin agen dan pengiriman massal.",
+          pertanyaan: "Berdasarkan data biaya tersebut, simpulan yang paling logis mengenai peran lembaga distribusi adalah ....",
+          opsi: [
+            "A. Memperluas jangkauan pemasaran produk meski menambah komponen biaya hingga ke konsumen",
+            "B. Menghapus seluruh biaya transportasi sehingga harga akhir selalu lebih rendah dari biaya produksi",
+            "C. Menggantikan proses produksi sehingga pelaku usaha tidak perlu mengolah bahan baku",
+            "D. Menyamakan harga jual di seluruh wilayah tanpa memperhitungkan jarak pengiriman"
+          ],
+          kunci: "A",
+          pembahasan: "Pengiriman langsung berbiaya Rp100.000/unit sedangkan via agen Rp115.000/unit (selisih Rp15.000), namun saluran distribusi memperluas jangkauan pasar.",
+          skor: 2,
+          kaidah: "Memenuhi kaidah materi, konstruksi (opsi homogen A-D), dan bahasa baku."
+        },
+        pgGeneral: {
+          bentuk: "Pilihan Ganda",
+          bloom: "C3 (Mengaplikasikan)",
+          solo: "Relational",
+          litnum: useLit ? "Literasi Informasi" : "Konseptual",
+          indikator: "Menerapkan konsep " + topic + " pada fenomena di " + local,
+          stimulus: useLit ? "Pengamatan kondisi wilayah pada " + local + " menunjukkan adanya perbedaan potensi sumber daya antarwilayah serta kerentanan lingkungan saat curah hujan ekstrem meningkat." : "",
+          pertanyaan: "Langkah strategis berbasis konsep " + topic + " yang paling tepat untuk menjawab tantangan pada konteks tersebut adalah ....",
+          opsi: [
+            "A. Mengoptimalkan kerja sama saling melengkapi antarwilayah disertai mitigasi lingkungan terencana",
+            "B. Menghentikan seluruh pertukaran barang antarwilayah agar sumber daya tidak berkurang",
+            "C. Memusatkan seluruh aktivitas ekonomi pada satu titik tanpa memperhatikan daya dukung lahan",
+            "D. Menunggu bencana terjadi sebelum menyusun jalur evakuasi maupun tata ruang wilayah"
+          ],
+          kunci: "A",
+          pembahasan: "Interaksi saling melengkapi (complementarity) dan mitigasi prabencana merupakan pendekatan yang berkelanjutan.",
+          skor: 2,
+          kaidah: "Pokok soal dirumuskan jelas tanpa petunjuk yang mengarah pada jawaban."
+        },
+        pgk: {
           bentuk: "Pilihan Ganda Kompleks",
           bloom: "C4 (Menganalisis)",
           solo: "Multistructural - Relational",
@@ -745,12 +1460,8 @@
           pembahasan: "Opsi A (adaptasi ekologis) dan Opsi C (efisiensi logistik berbasis peta digital) merupakan langkah logis dan terukur.",
           skor: 4,
           kaidah: "Jumlah jawaban benar dinyatakan eksplisit (DUA pernyataan) dan pengecoh masuk akal."
-        });
-      }
-
-      for (let i = 0; i < cntBS; i++) {
-        items.push({
-          no: no++,
+        },
+        bs: {
           bentuk: "Benar - Salah",
           bloom: "C4 (Mengevaluasi)",
           solo: "Relational",
@@ -767,65 +1478,93 @@
           pembahasan: "Pernyataan 2 salah karena cuaca bersifat harian/singkat, sedangkan iklim adalah rata-rata kondisi atmosfer jangka panjang (minimal 30 tahun).",
           skor: 6,
           kaidah: "Menghindari pernyataan absurd; menguji miskonsepsi umum antara cuaca dan iklim."
-        });
-      }
-
-      for (let i = 0; i < cntIsian; i++) {
-        if (i === 0 && useNum) {
-          items.push({
-            no: no++,
-            bentuk: "Uraian Singkat",
-            bloom: "C3 (Mengaplikasikan)",
-            solo: "Relational",
-            litnum: "Numerasi Konversi Waktu",
-            indikator: "Menghitung konversi waktu perjalanan lintas zona waktu di Indonesia",
-            stimulus: "",
-            pertanyaan: "Sebuah kendaraan logistik atau penerbangan berangkat dari wilayah WIB pukul 07.30 WIB menuju wilayah WITA dengan lama perjalanan 1 jam 50 menit. Pukul berapakah tiba di tujuan menurut waktu setempat? (Isi dengan format JJ.MM WITA)",
-            opsi: [],
-            kunci: "10.20 WITA",
-            pembahasan: "07.30 WIB + 1 jam 50 menit = 09.20 WIB. Karena WITA lebih cepat 1 jam dari WIB, maka 09.20 + 1 jam = 10.20 WITA.",
-            skor: 2,
-            kaidah: "Jawaban singkat, tunggal, dan terukur secara matematis."
-          });
-        } else {
-          items.push({
-            no: no++,
-            bentuk: "Uraian Singkat",
-            bloom: "C2 (Memahami)",
-            solo: "Unistructural",
-            litnum: "Konsep Dasar",
-            indikator: "Mengidentifikasi istilah kunci pada materi " + topic,
-            stimulus: "",
-            pertanyaan: "Kegiatan ekonomi yang bertujuan menghasilkan barang atau menambah nilai guna suatu barang dan jasa untuk memenuhi kebutuhan manusia disebut kegiatan ............................",
-            opsi: [],
-            kunci: "Produksi",
-            pembahasan: "Produksi adalah kegiatan menciptakan atau menambah nilai guna barang/jasa.",
-            skor: 2,
-            kaidah: "Rumusan kalimat jelas dengan satu jawaban pasti."
-          });
-        }
-      }
-
-      for (let i = 0; i < cntUraian; i++) {
-        items.push({
-          no: no++,
+        },
+        isianNum: {
+          bentuk: "Uraian Singkat",
+          bloom: "C3 (Mengaplikasikan)",
+          solo: "Relational",
+          litnum: "Numerasi Konversi Waktu",
+          indikator: "Menghitung konversi waktu perjalanan lintas zona waktu di Indonesia",
+          stimulus: "",
+          pertanyaan: "Sebuah kendaraan logistik atau penerbangan berangkat dari wilayah WIB pukul 07.30 WIB menuju wilayah WITA dengan lama perjalanan 1 jam 50 menit. Pukul berapakah tiba di tujuan menurut waktu setempat? (Isi dengan format JJ.MM WITA)",
+          opsi: [],
+          kunci: "10.20 WITA",
+          pembahasan: "07.30 WIB + 1 jam 50 menit = 09.20 WIB. Karena WITA lebih cepat 1 jam dari WIB, maka 09.20 + 1 jam = 10.20 WITA.",
+          skor: 2,
+          kaidah: "Jawaban singkat, tunggal, dan terukur secara matematis."
+        },
+        isianGen: {
+          bentuk: "Uraian Singkat",
+          bloom: "C2 (Memahami)",
+          solo: "Unistructural",
+          litnum: "Konsep Dasar",
+          indikator: "Mengidentifikasi istilah kunci pada materi " + topic,
+          stimulus: "",
+          pertanyaan: "Kegiatan ekonomi yang bertujuan menghasilkan barang atau menambah nilai guna suatu barang dan jasa untuk memenuhi kebutuhan manusia disebut kegiatan ............................",
+          opsi: [],
+          kunci: "Produksi",
+          pembahasan: "Produksi adalah kegiatan menciptakan atau menambah nilai guna barang/jasa.",
+          skor: 2,
+          kaidah: "Rumusan kalimat jelas dengan satu jawaban pasti."
+        },
+        uraian: {
           bentuk: "Uraian Analitis",
           bloom: "C4 (Menganalisis)",
           solo: "Extended Abstract",
           litnum: useNum ? "Numerasi & Penalaran Kritis" : "Literasi & Penalaran Kritis",
           indikator: "Menganalisis hubungan sebab-akibat dan merumuskan solusi pada " + topic,
           stimulus: "Konteks Studi Kasus (" + local + "): Terjadi peningkatan kebutuhan pangan dan kerentanan cuaca ekstrem yang memengaruhi kelancaran distribusi barang antarwilayah.",
-          pertanyaan: i === 0 && useNum
+          pertanyaan: useNum
             ? "Bandingkan dua skema pengiriman 100 paket barang: Skema A (ongkos satuan Rp5.000/paket) dan Skema B (ongkos grosir Rp150.000 untuk seluruh 100 paket ditambah biaya admin Rp2.000/paket). Hitunglah selisih biaya per paket dan tentukan skema yang lebih efisien!"
             : "Jelaskan hubungan sebab-akibat antara kondisi geografis/ruang pada " + local + " dengan aktivitas ekonomi masyarakat, serta berikan 2 solusi konkret untuk menjaga keberlanjutannya!",
           opsi: [],
-          kunci: i === 0 && useNum
+          kunci: useNum
             ? "Skema A = Rp5.000/paket; Skema B = (Rp150.000/100) + Rp2.000 = Rp3.500/paket. Skema B lebih efisien dengan selisih hemat Rp1.500/paket (Rp150.000 total)."
             : "Skor 4: Menjelaskan keterkaitan ruang-ekonomi secara logis (2 poin) + 2 solusi aplikatif dan kontekstual (2 poin).",
           pembahasan: "Rubrik terukur skala 0-4 berdasarkan ketepatan analisis, perhitungan, dan relevansi solusi.",
           skor: 6,
           kaidah: "Dilengkapi rubrik penskoran analitik skala 0-4 yang objektif."
-        });
+        }
+      };
+    }
+
+    function buildTemplateQuestions() {
+      const subj = document.getElementById("subject").value;
+      const grade = document.getElementById("gradeLevel").value;
+      const topic = document.getElementById("topic").value;
+      const local = document.getElementById("localContext").value;
+      const cntPG = parseInt(document.getElementById("cntPG").value, 10) || 0;
+      const cntPGK = parseInt(document.getElementById("cntPGK").value, 10) || 0;
+      const cntBS = parseInt(document.getElementById("cntBS").value, 10) || 0;
+      const cntIsian = parseInt(document.getElementById("cntIsian").value, 10) || 0;
+      const cntUraian = parseInt(document.getElementById("cntUraian").value, 10) || 0;
+      const useLit = document.getElementById("optLiterasi").checked;
+      const useNum = document.getElementById("optNumerasi").checked;
+
+      const bank = getSubjectBank(subj, grade, topic, local, useLit, useNum);
+      const items = [];
+      let no = 1;
+
+      for (let i = 0; i < cntPG; i++) {
+        const tpl = (i === 0 && useNum) ? bank.pgNum : bank.pgGeneral;
+        items.push(Object.assign({}, tpl, { no: no++ }));
+      }
+
+      for (let i = 0; i < cntPGK; i++) {
+        items.push(Object.assign({}, bank.pgk, { no: no++ }));
+      }
+
+      for (let i = 0; i < cntBS; i++) {
+        items.push(Object.assign({}, bank.bs, { no: no++ }));
+      }
+
+      for (let i = 0; i < cntIsian; i++) {
+        const tpl = (i === 0 && useNum) ? bank.isianNum : bank.isianGen;
+        items.push(Object.assign({}, tpl, { no: no++ }));
+      }
+
+      for (let i = 0; i < cntUraian; i++) {
+        items.push(Object.assign({}, bank.uraian, { no: no++ }));
       }
 
       currentBank = items;
