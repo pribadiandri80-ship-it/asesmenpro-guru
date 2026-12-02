@@ -554,13 +554,32 @@
         <p style="font-size:0.85rem; color:var(--muted); margin-bottom:12px;">
           Ikuti urutan kerja berikut agar naskah asesmen, kisi-kisi, dan rubrik tersusun runtut sesuai kaidah penulisan soal dan kebutuhan kelas.
         </p>
+
+        <div class="item-card" style="margin-bottom:12px;">
+          <div style="margin-bottom:6px; color:var(--navy);"><strong>A. Cara Menambahkan &amp; Menggunakan Gemini API Key</strong></div>
+          <div><strong>1. Siapkan API Key:</strong> Buka Google AI Studio (<em>aistudio.google.com</em>) menggunakan akun Google, lalu buat/salin kunci API (<em>API Key</em>) Gemini Anda.</div>
+          <div style="margin-top:6px;"><strong>2. Masukkan ke Aplikasi:</strong> Pada panel kiri, klik bagian <em>Mode AI Dinamis (Opsional — Gemini API Key)</em> untuk membukanya, lalu tempelkan API Key ke kolom yang tersedia.</div>
+          <div style="margin-top:6px;"><strong>3. Susun Naskah Dinamis:</strong> Klik tombol <strong>Susun Naskah Dinamis (AI Gemini API)</strong> untuk menghasilkan soal variatif sesuai mata pelajaran dan konteks lokal. Jika kolom API Key dikosongkan atau koneksi terkendala, aplikasi otomatis beralih ke <em>Mode Cepat Offline</em> agar pekerjaan tetap berjalan.</div>
+        </div>
+
+        <div class="item-card" style="margin-bottom:12px;">
+          <div style="margin-bottom:6px; color:var(--navy);"><strong>B. Fungsi Setiap Isian di Panel Samping Kiri</strong></div>
+          <div><strong>&bull; Satuan Pendidikan &amp; Instansi/Wilayah:</strong> Menentukan identitas kop naskah soal dan dokumen keluaran (`.doc`), misalnya nama sekolah dan dinas/wilayah.</div>
+          <div style="margin-top:6px;"><strong>&bull; Mata Pelajaran &amp; Kelas/Fase:</strong> Mengarahkan konten, istilah, dan tingkat kesesuaian soal agar selaras dengan mapel dan fase/kelas peserta didik.</div>
+          <div style="margin-top:6px;"><strong>&bull; Topik / Capaian Pembelajaran:</strong> Menjadi fokus materi utama yang diujikan pada stimulus, indikator kisi-kisi, dan butir soal.</div>
+          <div style="margin-top:6px;"><strong>&bull; Konteks Lokal Daerah:</strong> Memberikan latar nyata di sekitar peserta didik (seperti kondisi wilayah, potensi lokal, atau aktivitas keseharian) agar stimulus lebih bermakna.</div>
+          <div style="margin-top:6px;"><strong>&bull; Jumlah Butir per Bentuk Soal:</strong> Mengatur komposisi jumlah soal Pilihan Ganda (PG), Pilihan Ganda Kompleks (PGK), Benar-Salah (BS), Isian Singkat, dan Uraian Analitis.</div>
+          <div style="margin-top:6px;"><strong>&bull; Opsi Literasi &amp; Numerasi:</strong> Mengaktifkan penekanan stimulus literasi dan soal bernuansa numerasi sesuai rancangan asesmen.</div>
+          <div style="margin-top:6px;"><strong>&bull; Tombol Susun &amp; Reset Draf Lokal:</strong> <em>Susun Naskah (Mode Cepat Offline)</em> membuat draf instan tanpa API Key, <em>Susun Naskah Dinamis</em> memakai Gemini API, dan <em>Reset Draf Lokal ke Bawaan</em> mengembalikan isian ke kondisi awal.</div>
+        </div>
+
         <div class="item-card">
-          <div><strong>1. Tentukan Identitas, Mapel &amp; Konteks Lokal</strong> — Isi identitas sekolah, pilih mata pelajaran, kelas/fase, topik, serta konteks lokal agar stimulus relevan dengan keseharian peserta didik.</div>
-          <div style="margin-top:8px;"><strong>2. Atur Komposisi Bentuk Soal &amp; Literasi/Numerasi</strong> — Sesuaikan jumlah butir PG, PGK, Benar-Salah, Isian Singkat, dan Uraian, lalu aktifkan opsi literasi dan numerasi sesuai rancangan pembelajaran.</div>
-          <div style="margin-top:8px;"><strong>3. Susun Naskah (Mode Offline atau Gemini AI)</strong> — Gunakan <em>Mode Cepat Offline</em> untuk draf instan lintas mata pelajaran tanpa API Key, atau <em>AI Gemini API</em> untuk variasi soal dinamis.</div>
-          <div style="margin-top:8px;"><strong>4. Tinjau Kisi-Kisi, Sebaran Kognitif &amp; Rubrik</strong> — Periksa keseimbangan level Bloom/SOLO, bobot skor, kunci jawaban, dan rubrik penskoran sebelum dokumen digandakan.</div>
-          <div style="margin-top:8px;"><strong>5. Audit Butir Soal Lama (Opsional)</strong> — Tempelkan bank soal lama pada tab <em>Audit Soal Lama Guru</em> untuk mendeteksi minimnya stimulus, dominasi hafalan, atau ketimpangan opsi.</div>
-          <div style="margin-top:8px;"><strong>6. Unduh Naskah Siswa &amp; Pegangan Guru (.doc)</strong> — Gunakan <em>Unduh Naskah Siswa</em> untuk lembar ujian peserta didik, dan <em>Unduh Pegangan Guru</em> untuk arsip lengkap beserta kisi-kisi serta kunci/rubrik.</div>
+          <div style="margin-bottom:6px; color:var(--navy);"><strong>C. Urutan Kerja Ideal Penyusunan &amp; Unduh Dokumen</strong></div>
+          <div><strong>1. Lengkapi Konfigurasi Kiri:</strong> Isi identitas, mapel, kelas/fase, topik, konteks lokal, jumlah butir, serta opsi literasi/numerasi.</div>
+          <div style="margin-top:6px;"><strong>2. Generate Naskah:</strong> Pilih <em>Mode Cepat Offline</em> atau <em>AI Gemini API</em> sesuai kebutuhan.</div>
+          <div style="margin-top:6px;"><strong>3. Periksa Kisi-Kisi &amp; Rubrik:</strong> Tinjau tab <em>2. Kisi-Kisi Bloom &amp; SOLO</em> (termasuk ringkasan sebaran kognitif dan bobot skor) serta tab <em>3. Kunci &amp; Rubrik Penskoran</em>.</div>
+          <div style="margin-top:6px;"><strong>4. Audit Soal Lama (Opsional):</strong> Gunakan tab <em>4. Audit Soal Lama Guru</em> untuk menelaah butir soal yang sudah ada.</div>
+          <div style="margin-top:6px;"><strong>5. Unduh Berkas `.doc`:</strong> Klik <strong>Unduh Naskah Siswa (.doc)</strong> untuk lembar peserta didik dan <strong>Unduh Pegangan Guru (.doc)</strong> untuk arsip lengkap beserta kisi-kisi, kunci, dan rubrik.</div>
         </div>
       </div>
       
