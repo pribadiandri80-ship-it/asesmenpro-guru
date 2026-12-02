@@ -400,7 +400,8 @@
           <div>Dikembangkan oleh: <strong>Andri Maulana A.</strong> — Pengawas SMP Disdikbud Kab. Kuningan</div>
           <div>Portal Kontak &amp; Informasi: <a href="https://mkps.pusdipen.id" target="_blank" rel="noopener noreferrer">mkps.pusdipen.id</a></div>
         </div>
-        <button type="button" class="btn btn-gold" onclick="exportToWord()">Unduh Word (.doc)</button>
+        <button type="button" class="btn btn-gold" onclick="exportStudentWord()">Unduh Naskah Siswa (.doc)</button>
+        <button type="button" class="btn btn-gold" onclick="exportTeacherWord()">Unduh Pegangan Guru (.doc)</button>
       </div>
     </div>
   </header>
@@ -1601,7 +1602,28 @@
       `;
       document.getElementById("naskahContainer").innerHTML = htmlNaskah;
 
+      const totalButir = currentBank.length;
+      const totalSkor = currentBank.reduce(function (acc, x) { return acc + (x.skor || 2); }, 0);
+      const countC2C3 = currentBank.filter(function (x) {
+        return /\b(C2|C3)\b/i.test(x.bloom || "");
+      }).length;
+      const countHigher = currentBank.filter(function (x) {
+        return /\b(C4|C5|C6)\b/i.test(x.bloom || "");
+      }).length;
+      const pctC2C3 = totalButir ? Math.round((countC2C3 / totalButir) * 100) : 0;
+      const pctHigher = totalButir ? Math.round((countHigher / totalButir) * 100) : 0;
+
+      const summaryHtml = `
+        <div class="stimulus" style="margin-bottom:12px;">
+          <strong>Ringkasan Sebaran Kognitif &amp; Bobot:</strong>
+          Total <strong>${totalButir} butir</strong> (Total Skor Maksimal: <strong>${totalSkor}</strong>) &bull;
+          C2–C3: <strong>${countC2C3} butir (${pctC2C3}%)</strong> &bull;
+          C4+ (Analisis/Evaluasi): <strong>${countHigher} butir (${pctHigher}%)</strong>
+        </div>
+      `;
+
       const htmlKisi = `
+        ${summaryHtml}
         <table class="grid-tbl">
           <thead>
             <tr>
@@ -1631,7 +1653,6 @@
       `;
       document.getElementById("kisiContainer").innerHTML = htmlKisi;
 
-      const totalSkor = currentBank.reduce(function (acc, x) { return acc + (x.skor || 2); }, 0);
       const htmlRubrik = `
         <div class="stimulus" style="margin-bottom:12px;">
           <strong>Rumus Nilai Akhir:</strong> (Skor Perolehan &divide; ${totalSkor}) &times; 100
