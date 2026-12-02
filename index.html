@@ -633,7 +633,7 @@
         };
         localStorage.setItem(DRAFT_STORAGE_KEY, JSON.stringify(payload));
         const badge = document.getElementById("draftBadge");
-        if (badge) badge.textContent = "Versi 1.0";
+        if (badge) badge.textContent = "Tersimpan " + payload.savedAt;
         if (customNote) {
           document.getElementById("statusMsg").textContent = customNote;
         }
