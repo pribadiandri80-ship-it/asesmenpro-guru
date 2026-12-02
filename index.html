@@ -929,26 +929,26 @@
     }
 
     async function generateWithGemini() {
-      const apiKey = document.getElementById("apiKey").value.trim();
-      if (!apiKey) {
-        buildTemplateQuestions();
-        saveDraft("API Key belum diisi - menggunakan Mode Cepat Offline dan menyimpan ke draf lokal.");
-        return;
-      }
+  const apiKey = document.getElementById("apiKey").value.trim();
+  if (!apiKey) {
+    buildTemplateQuestions();
+    saveDraft("API Key belum diisi - menggunakan Mode Cepat Offline dan menyimpan ke draf lokal.");
+    return;
+  }
 
-      const subj = document.getElementById("subject").value;
-      const grade = document.getElementById("gradeLevel").value;
-      const topic = document.getElementById("topic").value;
-      const local = document.getElementById("localContext").value;
-      const cntPG = document.getElementById("cntPG").value;
-      const cntPGK = document.getElementById("cntPGK").value;
-      const cntBS = document.getElementById("cntBS").value;
-      const cntIsian = document.getElementById("cntIsian").value;
-      const cntUraian = document.getElementById("cntUraian").value;
+  const subj = document.getElementById("subject").value;
+  const grade = document.getElementById("gradeLevel").value;
+  const topic = document.getElementById("topic").value;
+  const local = document.getElementById("localContext").value;
+  const cntPG = document.getElementById("cntPG").value;
+  const cntPGK = document.getElementById("cntPGK").value;
+  const cntBS = document.getElementById("cntBS").value;
+  const cntIsian = document.getElementById("cntIsian").value;
+  const cntUraian = document.getElementById("cntUraian").value;
 
-      document.getElementById("statusMsg").textContent = "Menghubungkan ke Gemini AI untuk menyusun soal dinamis standar Pusmendik...";
+  document.getElementById("statusMsg").textContent = "Menghubungkan ke Gemini AI untuk menyusun soal dinamis standar Pusmendik...";
 
-      const prompt = `Buatkan naskah soal evaluasi sekolah standar Pusmendik Indonesia dalam format JSON array murni (tanpa markdown) untuk:
+  const prompt = `Buatkan naskah soal evaluasi sekolah standar Pusmendik Indonesia dalam format JSON array murni (tanpa markdown) untuk:
 Mata Pelajaran: ${subj}
 Kelas/Fase: ${grade}
 Topik: ${topic}
@@ -958,23 +958,41 @@ Wajib ada stimulus literasi dan minimal 2 soal numerasi kontekstual. Hindari haf
 Format setiap elemen objek JSON:
 {"no":1,"bentuk":"...","bloom":"C3/C4","solo":"Relational","litnum":"...","indikator":"...","stimulus":"...","pertanyaan":"...","opsi":["A. ..."],"kunci":"...","pembahasan":"...","skor":2,"kaidah":"..."}`;
 
-      try {
-        const res = await fetch("https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=" + encodeURIComponent(apiKey), {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ contents: [{ parts: [{ text: prompt }] }] })
-        });
-        const data = await res.json();
-        let rawText = data.candidates[0].content.parts[0].text;
-        rawText = rawText.replace(/```json/g, "").replace(/```/g, "").trim();
-        currentBank = JSON.parse(rawText);
-        renderAll(subj, grade, topic);
-        saveDraft("Berhasil menyusun soal dinamis menggunakan Gemini AI dan menyimpan ke draf lokal.");
-      } catch (err) {
-        buildTemplateQuestions();
-        saveDraft("Gagal terhubung ke API (" + err.message + "). Menggunakan hasil Mode Cepat Offline.");
-      }
+  try {
+    const res = await fetch("https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=" + encodeURIComponent(apiKey), {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ contents: [{ parts: [{ text: prompt }] }] })
+    });
+    const data = await res.json();
+
+    if (!res.ok || data.error) {
+      const apiErrMsg = (data.error && data.error.message) ? data.error.message : ("HTTP " + res.status);
+      throw new Error(apiErrMsg);
     }
+
+    const candidateText = data && data.candidates && data.candidates[0] &&
+      data.candidates[0].content && data.candidates[0].content.parts &&
+      data.candidates[0].content.parts[0] && data.candidates[0].content.parts[0].text;
+
+    if (!candidateText) {
+      throw new Error("Respons Gemini tidak memuat teks keluaran.");
+    }
+
+    const rawText = candidateText.replace(/```json/gi, "").replace(/```/g, "").trim();
+    const parsedItems = JSON.parse(rawText);
+    if (!Array.isArray(parsedItems) || parsedItems.length === 0) {
+      throw new Error("Format JSON hasil Gemini bukan array soal yang valid.");
+    }
+
+    currentBank = parsedItems;
+    renderAll(subj, grade, topic);
+    saveDraft("Berhasil menyusun soal dinamis menggunakan Gemini AI dan menyimpan ke draf lokal.");
+  } catch (err) {
+    buildTemplateQuestions();
+    saveDraft("Gagal terhubung ke API (" + err.message + "). Menggunakan hasil Mode Cepat Offline.");
+  }
+}
 
     function runAudit() {
       const txt = document.getElementById("oldQuestionInput").value.trim();
