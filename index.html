@@ -1755,39 +1755,116 @@ Format setiap elemen objek JSON:
 }
 
     function runAudit() {
-      const txt = document.getElementById("oldQuestionInput").value.trim();
-      const out = document.getElementById("auditResult");
-      if (!txt) {
-        out.innerHTML = `<div class="audit-card">Silakan masukkan teks butir soal yang ingin diaudit terlebih dahulu.</div>`;
+      const inputEl = document.getElementById("oldQuestionInput") || document.getElementById("auditInput");
+      const outEl = document.getElementById("auditResult");
+      if (!inputEl || !outEl) return;
+
+      const rawText = inputEl.value.trim();
+      if (!rawText) {
+        outEl.innerHTML = `<div class="stimulus">Silakan tempelkan draf butir soal lama terlebih dahulu sebelum menjalankan audit.</div>`;
         return;
       }
 
-      const temuan = [];
-      if (/\d+0\d+[’']/.test(txt)) {
-        temuan.push("<strong>Kesalahan Simbol Astronomis:</strong> Ditemukan angka '0' yang dipakai sebagai pengganti simbol derajat (&deg;). Perbaiki menjadi simbol derajat baku (&deg;).");
-      }
-      if (/sebutkan|tuliskan|adalah\s*\.\.\.\./i.test(txt) && txt.length < 140) {
-        temuan.push("<strong>Dominasi Hafalan (C1 / Unistructural):</strong> Soal terlalu pendek dan langsung menanyakan definisi atau daftar tanpa stimulus penalaran.");
-      }
-      if (/menebang pohon.*mencegah|membuang sampah.*mencegah/i.test(txt)) {
-        temuan.push("<strong>Pernyataan Pengecoh Tidak Realistis:</strong> Pernyataan terlalu ekstrem sehingga mudah ditebak peserta didik tanpa pemahaman konsep mendalam.");
-      }
-      if (!/\d/.test(txt)) {
-        temuan.push("<strong>Peluang Penguatan Numerasi:</strong> Butir soal belum memuat data kuantitatif, selisih biaya, skala, atau konversi waktu.");
-      }
-      if (temuan.length === 0) {
-        temuan.push("<strong>Struktur Dasar Baik:</strong> Tidak ditemukan cacat tipografi mencolok. Pastikan tetap dilengkapi stimulus kontekstual dan rubrik penskoran yang terukur.");
-      }
+      const blocks = rawText
+        .split(/\n\s*\n|(?=\n?\d+[\.\)]\s+)/)
+        .map(function (b) { return b.trim(); })
+        .filter(Boolean);
 
-      out.innerHTML = `
-        <div class="audit-card">
-          <h4 style="margin-bottom:6px; color:#7c5206;">Hasil Telaah Kaidah &amp; Kualitas Butir Soal:</h4>
-          <ul style="padding-left:18px;">
-            ${temuan.map(function (t) { return `<li style="margin-bottom:5px;">${t}</li>`; }).join("")}
-          </ul>
+      const lowOrderWords = /\b(sebutkan|jelaskan pengertian|apa yang dimaksud|tuliskan definisi|kapan terjadi|siapa tokoh|berapakah jumlah)\b/i;
+      const higherOrderWords = /\b(bandingkan|analisis|menganalisis|evaluasi|mengevaluasi|simpulkan|rumuskan|prediksi|mengapa|bagaimana dampak|rancanglah)\b/i;
+      const hasStimulusCue = /\b(tabel|grafik|data|kasus|kutipan|paragraf|situasi|laporan|gambar|diagram|persen|%|rp|kg|cm|meter|suhu)\b/i;
+      const absoluteWords = /\b(selalu|tidak pernah|pasti selalu|satu-satunya|mutlak)\b/i;
+
+      let totalScore = 0;
+
+      const rowsHtml = blocks.map(function (block, idx) {
+        const lines = block.split("\n").map(function (l) { return l.trim(); }).filter(Boolean);
+        const optLines = lines.filter(function (l) { return /^[A-E][\.\)]\s+/i.test(l); });
+        const hasKeyOrRubric = /\b(kunci|jawaban|rubrik|skor|pembahasan)\b/i.test(block);
+        const hasStimulus = block.length > 220 || hasStimulusCue.test(block) || lines.length >= 4;
+        const hasHigherOrder = higherOrderWords.test(block);
+        const isOnlyLowOrder = !hasHigherOrder && lowOrderWords.test(block);
+        const hasAbsoluteTrap = absoluteWords.test(block);
+
+        let balancedOpts = true;
+        if (optLines.length >= 2) {
+          const lengths = optLines.map(function (o) { return o.replace(/^[A-E][\.\)]\s*/i, "").length; });
+          const maxLen = Math.max.apply(null, lengths);
+          const minLen = Math.min.apply(null, lengths);
+          balancedOpts = minLen > 0 && (maxLen / minLen) <= 2.3;
+        }
+
+        let itemScore = 100;
+        const notes = [];
+
+        if (!hasStimulus) {
+          itemScore -= 25;
+          notes.push("Stimulus/konteks masih minim; pertimbangkan penambahan kasus, data, atau kutipan relevan.");
+        } else {
+          notes.push("Memiliki konteks/stimulus yang mendukung pemahaman soal.");
+        }
+
+        if (isOnlyLowOrder) {
+          itemScore -= 25;
+          notes.push("Cenderung menguji ingatan/definisi (C1/C2); tingkatkan ke penalaran (C3/C4).");
+        } else if (hasHigherOrder) {
+          notes.push("Sudah memuat kata kerja penalaran/analisis.");
+        }
+
+        if (optLines.length > 0 && optLines.length < 4) {
+          itemScore -= 15;
+          notes.push("Jumlah opsi pilihan ganda kurang dari 4 opsi standar.");
+        }
+
+        if (!balancedOpts) {
+          itemScore -= 15;
+          notes.push("Panjang opsi jawaban timpang (kunci jawaban berpotensi tertebak dari panjang kalimat).");
+        }
+
+        if (hasAbsoluteTrap) {
+          itemScore -= 10;
+          notes.push("Terdapat kata mutlak ('selalu'/'tidak pernah') yang rawan menimbulkan ambiguitas.");
+        }
+
+        if (!hasKeyOrRubric) {
+          itemScore -= 10;
+          notes.push("Belum tampak kunci jawaban, pembahasan, atau pedoman penskoran/rubrik.");
+        }
+
+        itemScore = Math.max(25, itemScore);
+        totalScore += itemScore;
+
+        const statusLabel = itemScore >= 80 ? "Layak / Baik" : (itemScore >= 60 ? "Perlu Revisi Ringan" : "Perlu Perbaikan Substansial");
+
+        return `
+          <tr>
+            <td><strong>Butir ${idx + 1}</strong></td>
+            <td><strong>${itemScore}/100</strong><br><small>${statusLabel}</small></td>
+            <td>${notes.join("<br>")}</td>
+          </tr>
+        `;
+      }).join("");
+
+      const avgScore = blocks.length ? Math.round(totalScore / blocks.length) : 0;
+
+      outEl.innerHTML = `
+        <div class="stimulus" style="margin-bottom:12px;">
+          <strong>Ringkasan Hasil Telaah:</strong> Ditelaah <strong>${blocks.length} butir</strong> &bull;
+          Skor Kelayakan Rata-Rata: <strong>${avgScore}/100</strong>
         </div>
+        <table class="grid-tbl">
+          <thead>
+            <tr>
+              <th>Butir</th>
+              <th>Skor Telaah</th>
+              <th>Catatan Kaidah Materi, Konstruksi &amp; Rubrik</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${rowsHtml}
+          </tbody>
+        </table>
       `;
-      saveDraft();
     }
 
     function downloadWordDoc(htmlBody, fileName) {
