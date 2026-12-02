@@ -1790,15 +1790,10 @@ Format setiap elemen objek JSON:
       saveDraft();
     }
 
-    function exportToWord() {
-      if (!currentBank.length) buildTemplateQuestions();
-      const naskahHTML = document.getElementById("naskahContainer").innerHTML;
-      const kisiHTML = document.getElementById("kisiContainer").innerHTML;
-      const rubrikHTML = document.getElementById("rubrikContainer").innerHTML;
-
+    function downloadWordDoc(htmlBody, fileName) {
       const fullDoc = `
         <html xmlns:o='urn:schemas-microsoft-com:office:office' xmlns:w='urn:schemas-microsoft-com:office:word' xmlns='http://www.w3.org/TR/REC-html40'>
-        <head><meta charset='utf-8'><title>Naskah Soal AsesmenPro</title>
+        <head><meta charset='utf-8'><title>AsesmenPro AI</title>
         <style>
           body { font-family: Calibri, sans-serif; font-size: 11pt; color: #172033; }
           table { border-collapse: collapse; width: 100%; margin-top: 10px; }
@@ -1810,13 +1805,7 @@ Format setiap elemen objek JSON:
         </style>
         </head>
         <body>
-          ${naskahHTML}
-          <br clear="all" style="page-break-before:always" />
-          <h2>LAMPIRAN 1: KISI-KISI &amp; VALIDASI KAIDAH</h2>
-          ${kisiHTML}
-          <br clear="all" style="page-break-before:always" />
-          <h2>LAMPIRAN 2: KUNCI JAWABAN &amp; RUBRIK PENSKORAN</h2>
-          ${rubrikHTML}
+          ${htmlBody}
           <div class="doc-footer">
             Dikembangkan oleh Andri Maulana A. — Pengawas SMP Disdikbud Kab. Kuningan | Kontak &amp; Portal: mkps.pusdipen.id
           </div>
@@ -1828,10 +1817,65 @@ Format setiap elemen objek JSON:
       const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
       a.href = url;
-      a.download = "Naskah_dan_Analisis_Soal_AsesmenPro.doc";
+      a.download = fileName;
       document.body.appendChild(a);
       a.click();
       document.body.removeChild(a);
+      setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+    }
+
+    function exportStudentWord() {
+      if (!currentBank.length) buildTemplateQuestions();
+      const school = document.getElementById("schoolName").value;
+      const addr = document.getElementById("schoolAddr").value;
+      const subj = document.getElementById("subject").value;
+      const grade = document.getElementById("gradeLevel").value;
+      const topic = document.getElementById("topic").value;
+
+      const studentQuestionsHtml = currentBank.map(function (item) {
+        return `
+          <div class="item-card">
+            ${item.stimulus ? `<div class="stimulus"><strong>Stimulus:</strong> ${item.stimulus}</div>` : ""}
+            <div><strong>${item.no}.</strong> ${item.pertanyaan}</div>
+            ${item.opsi && item.opsi.length ? `<div style="margin-top:6px;">${item.opsi.map(function (o) { return `<div style="padding-left:12px;">${o}</div>`; }).join("")}</div>` : "<div style='margin-top:8px; color:#64748b;'>Jawaban: ........................................................................</div>"}
+          </div>
+        `;
+      }).join("");
+
+      const bodyHtml = `
+        <div style="text-align:center; border-bottom:2px solid #0f1f3d; padding-bottom:10px; margin-bottom:14px;">
+          <div style="font-size:9pt; font-weight:bold;">${addr}</div>
+          <div style="font-size:15pt; font-weight:bold; color:#0f1f3d;">${school}</div>
+          <div style="font-size:11pt; font-weight:bold;">NASKAH SOAL PESERTA DIDIK</div>
+          <div style="font-size:9.5pt;">Mata Pelajaran: <strong>${subj}</strong> | Kelas/Fase: <strong>${grade}</strong> | Topik: <strong>${topic}</strong></div>
+        </div>
+        <p><strong>Nama Peserta Didik:</strong> ___________________________ &nbsp;&nbsp; <strong>No. Absen:</strong> _________</p>
+        <hr style="margin:12px 0;" />
+        ${studentQuestionsHtml}
+      `;
+      downloadWordDoc(bodyHtml, "Naskah_Soal_Siswa_AsesmenPro.doc");
+    }
+
+    function exportTeacherWord() {
+      if (!currentBank.length) buildTemplateQuestions();
+      const naskahHTML = document.getElementById("naskahContainer").innerHTML;
+      const kisiHTML = document.getElementById("kisiContainer").innerHTML;
+      const rubrikHTML = document.getElementById("rubrikContainer").innerHTML;
+
+      const bodyHtml = `
+        ${naskahHTML}
+        <br clear="all" style="page-break-before:always" />
+        <h2>LAMPIRAN 1: KISI-KISI &amp; VALIDASI KAIDAH</h2>
+        ${kisiHTML}
+        <br clear="all" style="page-break-before:always" />
+        <h2>LAMPIRAN 2: KUNCI JAWABAN &amp; RUBRIK PENSKORAN</h2>
+        ${rubrikHTML}
+      `;
+      downloadWordDoc(bodyHtml, "Dokumen_Pegangan_Guru_AsesmenPro.doc");
+    }
+
+    function exportToWord() {
+      exportTeacherWord();
     }
 
     if (!loadDraft()) {
